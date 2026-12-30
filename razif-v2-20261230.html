@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>رزيف زريف | Razif Zarif - منصة إعلانات موثّقة وتداول مباشر P2P</title>
+  <meta name="description" content="منصة رزيف زريف (Razif Zarif) للبيع والشراء المباشر بين الأفراد والتجار (P2P / B2B / C2B) مع إعلانات موثقة بالصور والفيديو." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --card: #12151E;
+      --elevated: #171B26;
+      --overlay: rgba(6, 8, 12, 0.86);
+      --gold: #D4AF37;
+      --gold-bright: #F5C542;
+      --gold-active: #FFD970;
+      --gold-soft: #FFF0B3;
+      --gold-deep: #B89122;
+      --gold-border: rgba(212, 175, 55, 0.25);
+      --gold-border-strong: rgba(255, 217, 112, 0.5);
+      --ink: #F8FAFC;
+      --ink-2: #E2E8F0;
+      --ink-3: #CBD5E1;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --emerald: #6EE7B7;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --rose: #FDA4AF;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --rose-border: rgba(251, 113, 133, 0.35);
+      --font-ar: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-en: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --surface-grad: linear-gradient(160deg, rgba(22, 26, 36, 0.92) 0%, rgba(18, 21, 30, 0.96) 100%);
+      --gold-grad: linear-gradient(135deg, #F5C542 0%, #D4AF37 55%, #B89122 100%);
+      --gold-text-grad: linear-gradient(135deg, #FFF0B3 0%, #FFD970 35%, #D4AF37 85%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; font-family: var(--font-ar); -webkit-font-smoothing: antialiased; }
+    html[dir="ltr"] { font-family: var(--font-en); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); overflow-x: hidden; background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 175, 55, 0.085), transparent 60%),
+        radial-gradient(circle at 85% 30%, rgba(245, 197, 66, 0.03), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(212, 175, 55, 0.035), transparent 45%);
+    }
+    ::selection { background: rgba(212, 175, 55, 0.3); color: var(--gold-active); }
+    :focus-visible { outline: 2px solid var(--gold-active); outline-offset: 2px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    img, video, svg { display: block; max-width: 100%; }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 9999px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .animate-in { animation: fadeUp 180ms var(--ease) both; }
+    .pulse-dot { animation: pulseDot 1.1s ease-in-out infinite; }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 5rem; }
+    .container { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+    .main-content { flex: 1; padding-top: 0.5rem; padding-bottom: 1.75rem; }
+    .surface { background: var(--surface-grad); border: 1px solid var(--gold-border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 1rem; }
+    .surface-hover { transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease); }
+    .surface-hover:hover { border-color: var(--gold-border-strong); box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.78); }
+    .gold-text { background: var(--gold-text-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .gold-btn {
+      background: var(--gold-grad); color: var(--bg); font-weight: 700; border-radius: 0.75rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 42px; padding: 0 1rem; font-size: 0.85rem; white-space: nowrap;
+      transition: transform 140ms var(--ease), filter 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+    .gold-btn:hover:not(:disabled) { filter: brightness(1.07); box-shadow: 0 0 18px rgba(245, 197, 66, 0.28); }
+    .gold-btn:active:not(:disabled) { transform: scale(0.985); }
+    .gold-btn:disabled { background: rgba(148, 163, 184, 0.18); color: rgba(148, 163, 184, 0.55); box-shadow: none; }
+    .ghost-btn {
+      background: var(--card); color: var(--ink); border: 1px solid var(--gold-border); border-radius: 0.75rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 40px; padding: 0 0.85rem; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+      transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .ghost-btn:hover:not(:disabled) { border-color: var(--gold-active); color: var(--gold-active); }
+    .ghost-btn.active { background: rgba(212, 175, 55, 0.18); border-color: rgba(255, 217, 112, 0.6); color: var(--gold-active); }
+    .danger-btn {
+      background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); border-radius: 0.75rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 38px; padding: 0 0.8rem; font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    }
+    .danger-btn:hover:not(:disabled) { background: rgba(244, 63, 94, 0.22); }
+    .danger-btn:disabled { opacity: 0.45; }
+    .danger-solid { background: #E11D48; color: #fff; border-radius: 0.6rem; min-height: 36px; padding: 0 0.9rem; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+    .icon-btn { min-width: 40px; min-height: 40px; border-radius: 0.75rem; background: var(--card); color: var(--ink-3); border: 1px solid var(--gold-border); display: inline-flex; align-items: center; justify-content: center; }
+    .icon-btn:hover { border-color: var(--gold-active); color: var(--gold-active); }
+    .field-label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--ink-3); margin-bottom: 0.35rem; }
+    .input, .select, .textarea { width: 100%; background: var(--bg); border: 1px solid var(--gold-border); border-radius: 0.75rem; color: var(--ink); font-size: 0.875rem; padding: 0.6rem 0.85rem; min-height: 44px; }
+    .input::placeholder, .textarea::placeholder { color: var(--dim); }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--gold-active); }
+    .textarea { min-height: 88px; resize: vertical; line-height: 1.55; }
+    .select { cursor: pointer; }
+    .site-header { position: sticky; top: 0; z-index: 40; height: 4rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); background: rgba(11, 13, 18, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand-btn { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; flex-shrink: 0; padding: 0.25rem; border-radius: 0.6rem; }
+    .brand-btn svg { width: 36px; height: 36px; flex-shrink: 0; }
+    .brand-wordmark { font-weight: 800; line-height: 1; font-size: 1.2rem; }
+    html[dir="ltr"] .brand-wordmark { font-size: 1.08rem; letter-spacing: 0.06em; }
+    .desktop-nav { display: none; align-items: center; gap: 1.75rem; font-size: 0.88rem; font-weight: 600; }
+    .nav-link { position: relative; padding-block: 0.5rem; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .nav-link:hover { color: var(--ink); }
+    .nav-link.active { color: var(--gold-active); }
+    .nav-link.active::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; border-radius: 9999px; background: linear-gradient(90deg, var(--gold), var(--gold-active)); }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .header-cta-label { display: none; }
+    .top-ad-wrap { margin-block: 0.85rem; }
+    .top-ad-box { position: relative; height: 70px; max-height: 82px; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0.75rem; border: 1px solid rgba(212, 175, 55, 0.2); background: rgba(18, 21, 30, 0.76); }
+    .top-ad-badge { position: absolute; top: 0.38rem; inset-inline-end: 0.65rem; font-size: 0.625rem; font-weight: 500; color: rgba(148, 163, 184, 0.8); pointer-events: none; }
+    .top-ad-hint { font-size: 0.75rem; color: rgba(148, 163, 184, 0.72); padding-inline: 1rem; }
+    .stack-lg { display: flex; flex-direction: column; gap: 2rem; }
+    .search-toolbar { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.85rem; scroll-margin-top: 5rem; }
+    .search-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .search-input-row { display: flex; flex: 1; align-items: center; gap: 0.5rem; }
+    .search-input-wrap { position: relative; flex: 1; }
+    .search-input-icon { position: absolute; top: 50%; inset-inline-start: 0.85rem; transform: translateY(-50%); color: var(--gold); pointer-events: none; display: flex; }
+    .search-input { padding-inline-start: 2.5rem; }
+    .role-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .role-pills { display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.15rem; }
+    .pill-btn { padding: 0.48rem 0.85rem; border-radius: 0.7rem; font-size: 0.76rem; font-weight: 600; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .pill-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+    .pill-btn.active { background: var(--gold); color: var(--bg); }
+    .reset-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.76rem; font-weight: 600; color: var(--gold-active); }
+    .hero-section { display: flex; flex-direction: column; gap: 1.65rem; }
+    .hero-copy { max-width: 48rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .hero-title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .hero-subtitle { margin: 0; font-size: 0.94rem; line-height: 1.7; color: var(--muted); max-width: 42rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-top: 0.2rem; }
+    .hero-actions .gold-btn, .hero-actions .ghost-btn { min-height: 46px; padding-inline: 1.2rem; font-size: 0.88rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; border-block: 1px solid rgba(212, 175, 55, 0.2); padding-block: 1.15rem; }
+    .kpi-value { font-family: var(--font-mono); font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+    .listings-section { scroll-margin-top: 5rem; }
+    .listings-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+    .listing-card { display: flex; flex-direction: column; overflow: hidden; }
+    .card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); cursor: pointer; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 320ms var(--ease); }
+    .card-media:hover img { transform: scale(1.03); }
+    .card-media-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 13, 18, 0.14) 0%, transparent 45%, rgba(11, 13, 18, 0.85) 100%); pointer-events: none; }
+    .media-badges-top { position: absolute; top: 0.65rem; inset-inline: 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; pointer-events: none; }
+    .media-badges-bottom { position: absolute; bottom: 0.65rem; inset-inline: 0.65rem; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; pointer-events: none; }
+    .badge-chip { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 0.5rem; padding: 0.22rem 0.55rem; font-size: 0.68rem; font-weight: 700; background: rgba(11, 13, 18, 0.86); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--gold-active); }
+    .badge-chip.emerald { color: var(--emerald); border-color: var(--emerald-border); }
+    .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+    .card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.7rem; color: var(--muted); }
+    .card-title { margin: 0; font-size: 0.96rem; font-weight: 700; line-height: 1.4; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-desc { margin: 0; font-size: 0.78rem; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; border-top: 1px solid rgba(212, 175, 55, 0.14); }
+    .card-price { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 700; }
+    .card-qty { font-size: 0.72rem; color: var(--muted); }
+    .card-actions { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; padding-top: 0.3rem; }
+    .card-actions .gold-btn { flex: 1; min-height: 36px; font-size: 0.76rem; padding-inline: 0.65rem; }
+    .card-actions .ghost-btn, .card-actions .danger-btn { min-height: 36px; padding-inline: 0.62rem; font-size: 0.74rem; }
+    .empty-state { padding: 2.75rem 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
+    .empty-state h2, .empty-state h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .empty-state p { margin: 0; font-size: 0.84rem; color: var(--muted); max-width: 28rem; line-height: 1.6; }
+    .view-header { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.15rem; }
+    .view-title { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+    .view-subtitle { margin: 0; font-size: 0.87rem; line-height: 1.65; color: var(--muted); max-width: 46rem; }
+    .recorder-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .panel-pad { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .waveform-box { position: relative; height: 128px; border-radius: 0.85rem; background: var(--bg); border: 1px solid rgba(212, 175, 55, 0.25); overflow: hidden; }
+    .waveform-box canvas { width: 100%; height: 100%; display: block; }
+    .recorder-status-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .rec-timer { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; color: var(--gold-active); }
+    .rec-controls { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .rec-item { padding: 0.85rem; border-radius: 0.85rem; background: rgba(11, 13, 18, 0.68); border: 1px solid rgba(212, 175, 55, 0.2); display: flex; flex-direction: column; gap: 0.55rem; }
+    .rec-item audio { width: 100%; height: 38px; }
+    .archive-toolbar { display: flex; flex-direction: column; gap: 0.85rem; padding: 1rem; margin-bottom: 1.1rem; }
+    .archive-top-row { display: flex; flex-direction: column; gap: 0.75rem; }
+    .archive-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .archive-row { padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .archive-row-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .site-footer { margin-top: 3rem; border-top: 1px solid rgba(212, 175, 55, 0.16); padding: 1.4rem 1rem; font-size: 0.75rem; color: var(--dim); }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.7rem; text-align: center; }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; }
+    .footer-link-btn { color: var(--ink-3); text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.4); text-underline-offset: 4px; font-size: 0.75rem; }
+    .footer-link-btn:hover { color: var(--gold-active); }
+    .mobile-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; border-top: 1px solid rgba(212, 175, 55, 0.26); background: rgba(11, 13, 18, 0.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-bottom: max(0.35rem, env(safe-area-inset-bottom)); }
+    .mobile-nav-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 3.5rem; }
+    .mobile-nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.18rem; font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+    .mobile-nav-btn.active { color: var(--gold-active); }
+    .mobile-nav-btn.post { color: var(--gold-bright); font-weight: 700; }
+    .floating-search-btn {
+      position: fixed; bottom: 4.75rem; inset-inline-end: 1rem; z-index: 30; min-height: 38px; padding: 0 0.9rem;
+      border-radius: 9999px; background: rgba(18, 21, 30, 0.95); color: var(--gold-active);
+      border: 1px solid rgba(212, 175, 55, 0.45); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; font-weight: 700;
+    }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: var(--overlay); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; padding: 0; }
+    .modal-panel { width: 100%; max-width: 52rem; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.4rem 1.4rem 0 0; border: 1px solid rgba(212, 175, 55, 0.32); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7); }
+    .modal-panel.narrow { max-width: 42rem; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); background: rgba(18, 21, 30, 0.96); }
+    .modal-title { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--ink); }
+    .modal-subtitle { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--muted); }
+    .modal-tabs { display: flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1.2rem; border-bottom: 1px solid rgba(212, 175, 55, 0.14); background: rgba(11, 13, 18, 0.6); overflow-x: auto; }
+    .modal-body { flex: 1; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .modal-footer { padding: 0.9rem 1.2rem; border-top: 1px solid rgba(212, 175, 55, 0.18); background: rgba(18, 21, 30, 0.96); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    .gallery-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 0.85rem; overflow: hidden; background: var(--bg); border: 1px solid rgba(212, 175, 55, 0.25); }
+    .gallery-stage img, .gallery-stage video { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }
+    .thumb-btn { position: relative; aspect-ratio: 4 / 3; border-radius: 0.55rem; overflow: hidden; border: 2px solid transparent; background: var(--bg); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-btn.active { border-color: var(--gold-active); }
+    .thumb-remove { position: absolute; top: 0.2rem; inset-inline-end: 0.2rem; width: 22px; height: 22px; border-radius: 9999px; background: rgba(11, 13, 18, 0.9); color: var(--rose); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+    .drop-zone { border: 1.5px dashed rgba(212, 175, 55, 0.4); border-radius: 0.85rem; padding: 1rem; text-align: center; background: rgba(11, 13, 18, 0.55); }
+    .drop-zone.drag { border-color: var(--gold-active); background: rgba(212, 175, 55, 0.08); }
+    .checklist { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.8rem; border-radius: 0.8rem; background: rgba(11, 13, 18, 0.65); border: 1px solid rgba(212, 175, 55, 0.18); }
+    .check-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted); }
+    .check-row.ok { color: var(--emerald); }
+    .progress-track { width: 100%; height: 7px; border-radius: 9999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--gold-grad); transition: width 200ms var(--ease); }
+    .specs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+    .spec-box { padding: 0.65rem 0.8rem; border-radius: 0.7rem; background: rgba(11, 13, 18, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); }
+    .spec-k { font-size: 0.68rem; color: var(--muted); }
+    .spec-v { font-size: 0.83rem; font-weight: 700; color: var(--ink); margin-top: 0.18rem; }
+    .alert-box { padding: 0.72rem 0.9rem; border-radius: 0.75rem; font-size: 0.78rem; line-height: 1.5; }
+    .alert-box.error { background: var(--rose-bg); border: 1px solid var(--rose-border); color: var(--rose); }
+    .alert-box.ok { background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: var(--emerald); }
+    .alert-box.gold { background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--gold-active); }
+    .showcase-controls { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem; border-radius: 0.75rem; background: rgba(11, 13, 18, 0.75); border: 1px solid rgba(212, 175, 55, 0.22); }
+    .privacy-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+    .privacy-list li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; line-height: 1.65; color: var(--ink-2); }
+    .privacy-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--gold-bright); margin-top: 0.55rem; flex-shrink: 0; }
+    .confirm-strip { padding: 0.7rem; border-radius: 0.75rem; background: var(--rose-bg); border: 1px solid var(--rose-border); display: flex; flex-direction: column; gap: 0.55rem; }
+    .toast { position: fixed; bottom: 5.2rem; left: 50%; transform: translateX(-50%); z-index: 60; max-width: 92vw; padding: 0.68rem 1rem; border-radius: 0.8rem; background: rgba(18, 21, 30, 0.96); border: 1px solid rgba(255, 217, 112, 0.48); color: var(--gold-active); font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6); }
+    @media (min-width: 640px) {
+      .container { padding-inline: 1.5rem; }
+      .header-cta-label { display: inline; }
+      .top-ad-wrap { margin-block: 1rem; }
+      .top-ad-box { height: 82px; }
+      .form-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-2 { grid-column: span 2; }
+      .modal-backdrop { align-items: center; padding: 1rem; }
+      .modal-panel { border-radius: 1.1rem; max-height: 90vh; }
+      .footer-inner { flex-direction: row; text-align: start; }
+      .archive-top-row { flex-direction: row; align-items: center; }
+    }
+    @media (min-width: 768px) {
+      .app-shell { padding-bottom: 0; }
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+      .floating-search-btn { bottom: 1.5rem; inset-inline-end: 1.5rem; }
+      .toast { bottom: 1.5rem; }
+      .search-form { flex-direction: row; align-items: center; }
+      .search-cat-select { width: 13.5rem; flex-shrink: 0; }
+      .listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recorder-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    @media (min-width: 1024px) {
+      .container { padding-inline: 2rem; }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .listings-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header id="site-header" class="site-header"></header>
+    <div id="top-ad-banner" class="container top-ad-wrap"></div>
+    <main id="main-content" class="container main-content"></main>
+    <footer id="site-footer" class="site-footer"></footer>
+  </div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"></nav>
+  <button id="floating-search-btn" type="button" class="floating-search-btn hidden"></button>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MIN_PHOTOS = 5;
+      var MIN_VIDEO_SECONDS = 10;
+      var TOP_AD_CONFIG = { enabled: false, hideWhenEmpty: false, adClient: '', adSlot: '' };
+
+      var ICONS = {
+        store: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>',
+        mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>',
+        archive: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+        plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        arrowUp: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>',
+        globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
+        settings: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.68 0 1.24.44 1.44 1.07.03.11.05.23.05.35H21a2 2 0 1 1 0 4h-.09c-.74 0-1.36.44-1.51 1.58z"/></svg>',
+        close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+        video: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>',
+        images: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+        trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+        shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+        copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+        camera: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+        play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+        pause: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+        stop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
+        restore: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+        pin: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>'
+      };
+
+      var BRAND_LOGO_SVG =
+        '<svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs>' +
+            '<radialGradient id="razifDotGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF5CC"/><stop offset="35%" stop-color="#F5C542"/><stop offset="78%" stop-color="#C49624"/><stop offset="100%" stop-color="#7C5A0E"/></radialGradient>' +
+            '<linearGradient id="razifArcGrad" x1="25%" y1="5%" x2="80%" y2="95%"><stop offset="0%" stop-color="#FFF0B3"/><stop offset="28%" stop-color="#F5C542"/><stop offset="62%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#8F6A14"/></linearGradient>' +
+            '<linearGradient id="razifInnerGrad" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FFEFA8"/><stop offset="38%" stop-color="#E6B937"/><stop offset="75%" stop-color="#B8891E"/><stop offset="100%" stop-color="#FFF2B8"/></linearGradient>' +
+          '</defs>' +
+          '<circle cx="24" cy="35" r="6.6" fill="url(#razifDotGrad)"/>' +
+          '<circle cx="67" cy="19" r="6.9" fill="url(#razifDotGrad)"/>' +
+          '<path d="M39 10C48 20 51 35 45 50C41 59 38 66 41 70C43.5 73 48 73 53 72C47 75.5 39 75.5 35 71C31 66.5 34.5 56 39 46C44.5 33 43.5 21 37 12C36.6 11.4 38.2 9.4 39 10Z" fill="url(#razifInnerGrad)"/>' +
+          '<path d="M40.5 14C46.5 23 48 35 42.5 48.5C39.2 56.5 37 64 39.5 68.5" stroke="#FFF7D6" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>' +
+          '<path d="M65.5 32C76 41 81 55 75.5 69C69.5 83.5 52 89.5 34 84.5C47 84 62 79 68 66.5C73 56 70 45 61.5 37.5L65.5 32Z" fill="url(#razifArcGrad)"/>' +
+          '<path d="M64.5 35.5C73 43.5 77 55 72.2 67C67 79.5 52 85.5 38 84" stroke="#FFF6CE" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>' +
+        '</svg>';
+
+      var CURRENCY_LABELS = { USD: { ar: 'دولار', en: 'USD' }, EUR: { ar: 'يورو', en: 'EUR' }, SAR: { ar: 'ر.س', en: 'SAR' }, TND: { ar: 'د.ت', en: 'TND' } };
+      var ROLE_LABELS = { factory: { ar: 'مصنع', en: 'Factory', code: 'B2B' }, trader: { ar: 'تاجر', en: 'Trader', code: 'B2B / C2B' }, farmer: { ar: 'فلاح', en: 'Farmer', code: 'C2B' }, individual: { ar: 'فرد', en: 'Individual', code: 'P2P' } };
+      var CATEGORY_LABELS = { agriculture: { ar: 'محاصيل وأغذية', en: 'Agriculture & Food' }, industrial: { ar: 'تصنيع ومعادن', en: 'Industrial & Parts' }, commodities: { ar: 'تجارة وجملة', en: 'Wholesale & Trade' }, energy: { ar: 'طاقة ومعدات', en: 'Energy & Equipment' }, tech: { ar: 'تقنية وأجهزة', en: 'Tech & Hardware' }, other: { ar: 'أخرى', en: 'Other' } };
+      var STATUS_LABELS = { active: { ar: 'نشط', en: 'Active' }, draft: { ar: 'مسودة', en: 'Draft' }, completed: { ar: 'صفقة مكتملة', en: 'Completed' }, archived: { ar: 'مؤرشف', en: 'Archived' } };
+
+      var COPY = {
+        ar: {
+          brandName: 'رزيف زريف', pageTitle: 'رزيف زريف | Razif Zarif — منصة التداول المباشر',
+          navMarketplace: 'السوق', navRecorder: 'مسجل المكالمات', navArchive: 'الأرشيف',
+          addListing: 'إضافة إعلان', postShort: 'إضافة', recordShort: 'تسجيل', langSwitch: 'EN',
+          heroTitle: 'تداول مباشر بموثوقية مصورة واتفاقات موثّقة',
+          heroSubtitle: 'منصة رزيف زريف تجمع المصانع والتجار والفلاحين والأفراد في سوق واحد. كل إعلان محمي بشرط 5 صور وفيديو حقيقي لا يقل عن 10 ثوانٍ، مع أرشيف ذكي لتسجيل المكالمات والاتفاقات.',
+          heroCtaPrimary: 'نشر إعلان موثّق', heroCtaSecondary: 'تسجيل مكالمة اتفاق',
+          kpiActive: 'إعلانات نشطة', kpiVerified: 'نسبة توثيق الفيديو', kpiRecordings: 'مكالمات محفوظة', kpiArchived: 'عناصر الأرشيف',
+          searchPlaceholder: 'ابحث باسم المنتج، المدينة، التاجر، أو الفئة...', searchBtn: 'بحث', backToSearchLabel: 'العودة إلى شريط البحث',
+          allRoles: 'جميع الأطراف', allCategories: 'كل الفئات',
+          noListingsTitle: 'لا توجد إعلانات مطابقة', noListingsHint: 'جرّب تغيير كلمات البحث أو الفلاتر، أو أضف إعلاناً موثّقاً جديداً.', resetFilters: 'إعادة ضبط الفلاتر',
+          verifiedVideoBadge: 'فيديو موثّق • 10 ثوانٍ+', photosCountLabel: 'صور',
+          inspectBtn: 'معاينة التفاصيل', recordCallBtn: 'تسجيل اتفاق', archiveBtn: 'أرشفة', restoreBtn: 'استعادة للسوق', markCompletedBtn: 'إتمام الصفقة',
+          deleteBtn: 'حذف', confirmDelete: 'تأكيد الحذف', cancelBtn: 'إلغاء', closeBtn: 'إغلاق',
+          galleryTab: 'معرض الصور', videoTab: 'الفيديو الموثّق', sellerLabel: 'الناشر', roleLabel: 'الصفة التجارية', quantityLabel: 'الكمية / الوحدة', locationLabel: 'الموقع', phoneLabel: 'التواصل المباشر', publishedLabel: 'تاريخ النشر', changeStatusLabel: 'تحديث حالة الصفقة',
+          createModalTitle: 'إضافة إعلان جديد موثّق', createModalSubtitle: 'يجب إرفاق 5 صور على الأقل وفيديو بمدة 10 ثوانٍ فأكثر لتفعيل زر النشر.',
+          fieldTitle: 'عنوان الإعلان', fieldTitlePlaceholder: 'مثال: زيت زيتون بكر ممتاز — دفعة تصدير', fieldRole: 'صفة الناشر', fieldCategory: 'الفئة', fieldPrice: 'السعر', fieldCurrency: 'العملة', fieldQuantity: 'الكمية أو الوحدة', fieldQuantityPlaceholder: 'مثال: 1,200 لتر', fieldLocation: 'المدينة / الدولة', fieldLocationPlaceholder: 'مثال: صفاقس، تونس', fieldSeller: 'اسم الجهة أو الشخص', fieldSellerPlaceholder: 'مثال: مزارع النور', fieldPhone: 'رقم التواصل', fieldPhonePlaceholder: '+216 00 000 000', fieldDescription: 'الوصف والمواصفات', fieldDescriptionPlaceholder: 'اذكر الجودة، التعبئة، وشروط التسليم...',
+          photosSectionTitle: 'الصور الإلزامية', photosDropHint: 'اسحب الصور هنا أو اضغط لاختيار الملفات', uploadPhotosBtn: 'اختيار صور', capturePhotoBtn: 'التقاط صورة', photosShortError: '5 صور على الأقل', photosReadyLabel: 'تم استيفاء شرط الصور',
+          videoSectionTitle: 'الفيديو الموثّق الإلزامي (10 ثوانٍ+)', videoRuleHint: 'ارفع فيديو أو صوّره مباشرة؛ يُرفض أي مقطع أقل من 10 ثوانٍ.',
+          uploadVideoTab: 'رفع ملف فيديو', recordVideoTab: 'تصوير من الكاميرا', chooseVideoBtn: 'اختيار ملف فيديو',
+          readingVideoDuration: 'جارٍ قراءة مدة الفيديو...', videoTooShortError: 'الفيديو مرفوض: مدته {sec} ثانية فقط، والحد الأدنى 10 ثوانٍ.', videoValidLabel: 'فيديو صالح وموثّق ({sec} ثانية)', videoReadError: 'تعذّر قراءة الفيديو. جرّب MP4 أو WebM.',
+          startCameraBtn: 'فتح الكاميرا', startVideoRecBtn: 'بدء التصوير', stopVideoRecBtn: 'إيقاف التصوير', retakeVideoBtn: 'إعادة', cameraPermissionError: 'تعذّر الوصول للكاميرا. اسمح بالإذن أو ارفع ملفاً.',
+          thresholdReached: 'تم بلوغ 10 ثوانٍ — يمكنك الإيقاف الآن', thresholdRemaining: 'متبقي {sec} ثانية للحد الأدنى',
+          publishBtn: 'نشر الإعلان الآن', saveDraftBtn: 'حفظ كمسودة', completionLabel: 'نسبة الاكتمال',
+          checklistPhotos: 'شرط الصور (5 كحد أدنى)', checklistVideo: 'شرط الفيديو (10 ثوانٍ فأكثر)', checklistFields: 'البيانات الأساسية (العنوان، السعر، الناشر)', publishBlockedHint: 'أكمل شروط التحقق لتفعيل النشر.',
+          recorderTitle: 'مسجل المكالمات والاتفاقات الصوتية', recorderSubtitle: 'سجّل تفاصيل الاتفاق مباشرة من المتصفح بموجة ذهبية حية مع حفظ تلقائي في الأرشيف.',
+          micIdleStatus: 'جاهز لبدء التسجيل', micRecordingStatus: 'جارٍ التسجيل الآن', micPausedStatus: 'متوقف مؤقتاً', micStoppedStatus: 'تم التسجيل — جاهز للحفظ',
+          micErrorTitle: 'تعذّر الوصول للميكروفون', micErrorDesc: 'اسمح بصلاحية الميكروفون ثم أعد المحاولة.', micUnsupported: 'المتصفح لا يدعم تسجيل الصوت.',
+          startRecBtn: 'بدء التسجيل', pauseRecBtn: 'إيقاف مؤقت', resumeRecBtn: 'استئناف', stopRecBtn: 'إيقاف', discardRecBtn: 'تجاهل',
+          saveRecordingTitleLabel: 'عنوان التسجيل', saveRecordingTitlePlaceholder: 'مثال: اتفاق سعر وشحن الدفعة', partyNameLabel: 'الطرف المقابل', partyNamePlaceholder: 'مثال: شركة المدار', linkListingLabel: 'ربط بإعلان (اختياري)', noListingLink: 'بدون ربط', notesLabel: 'ملاحظات الاتفاق', notesPlaceholder: 'ملخص السعر والموعد...',
+          saveToArchiveBtn: 'حفظ في الأرشيف', downloadAudioBtn: 'تحميل التسجيل', savedSuccessToast: 'تم حفظ التسجيل في الأرشيف.', recentRecordingsTitle: 'التسجيلات المحفوظة', noRecordingsYet: 'لم تُحفظ أي مكالمات بعد.',
+          archiveTitle: 'الأرشيف الذكي', archiveSubtitle: 'إدارة الإعلانات المؤرشفة والمكالمات المسجلة والصفقات المكتملة والمسودات مع تصدير CSV وJSON.',
+          filterAll: 'الكل', filterArchivedListings: 'المؤرشفة', filterRecordings: 'المكالمات', filterCompleted: 'المكتملة', filterDrafts: 'المسودات',
+          archiveSearchPlaceholder: 'ابحث في الأرشيف...', exportJsonBtn: 'تصدير JSON', exportCsvBtn: 'تصدير CSV',
+          archiveEmptyTitle: 'لا توجد سجلات هنا', archiveEmptyHint: 'ستظهر العناصر المؤرشفة والمكالمات المسجلة تلقائياً.',
+          listingKindLabel: 'إعلان', recordingKindLabel: 'مكالمة', exportSingleBtn: 'تصدير', linkedToLabel: 'مرتبط بـ',
+          footerNote: 'تُحفظ البيانات والتسجيلات محلياً على جهازك لخصوصية تامة.', footerBrand: 'رزيف زريف — منصة التداول المباشر',
+          showcaseLabel: 'عرض فيديو موثّق للقطات الفحص', playBtn: 'تشغيل', pauseBtn: 'إيقاف مؤقت',
+          toastListingPublished: 'تم التحقق ونشر الإعلان في السوق.', toastListingDraft: 'تم حفظ المسودة في الأرشيف.', toastListingArchived: 'تم نقل الإعلان إلى الأرشيف.', toastListingRestored: 'تمت استعادة الإعلان للسوق.', toastListingCompleted: 'تم تحديث حالة الصفقة إلى مكتملة.', toastItemDeleted: 'تم الحذف نهائياً.', toastExportReady: 'تم تنزيل ملف التصدير.', toastVideoLinked: 'تم ربط التسجيل بالإعلان.',
+          copySummaryBtn: 'نسخ الملخص', copiedSummaryBtn: 'تم النسخ', dataSaverLabel: 'توفير البيانات', dataSaverOn: 'مفعّل', dataSaverOff: 'متوقف', dataSaverLoadVideo: 'تشغيل الفيديو (توفير البيانات)',
+          adBadge: 'مساحة إعلانية', adPlaceholderHint: 'مساحة مخصصة للإعلانات المعتمدة',
+          settingsTitle: 'الإعدادات', settingsTab: 'التفضيلات', privacyTab: 'الخصوصية وإخلاء المسؤولية', settingsLangLabel: 'اللغة',
+          settingsNameLabel: 'الاسم أو النشاط (اختياري)', settingsNamePlaceholder: 'مثال: شركة النور', settingsRoleLabel: 'نوع النشاط', settingsCityLabel: 'المدينة (اختياري)', settingsCityPlaceholder: 'مثال: صفاقس، دبي', settingsPhoneLabel: 'رقم الهاتف (اختياري)', settingsPhonePlaceholder: '+216 00 000 000',
+          settingsSavedHint: 'تُحفظ التفضيلات على جهازك.', settingsSaveBtn: 'حفظ الإعدادات',
+          settingsClearCallsTitle: 'أرشيف تسجيلات المكالمات المحلي', settingsClearCallsDesc: 'يحذف جميع التسجيلات المحفوظة نهائياً.', settingsClearCallsBtn: 'مسح التسجيلات', settingsClearCallsConfirm: 'تأكيد مسح جميع التسجيلات نهائياً؟', settingsConfirmClearBtn: 'تأكيد المسح',
+          toastSettingsSaved: 'تم حفظ الإعدادات محلياً.', toastRecordingsCleared: 'تم مسح تسجيلات المكالمات.',
+          privacyFooterLink: 'سياسة الخصوصية وإخلاء المسؤولية', privacyTitle: 'سياسة الخصوصية وإخلاء المسؤولية',
+          privacyPoints: [
+            'المنصة وسيط للعرض والتواصل والتوثيق فقط، ولا تستلم أو تحتفظ أو تحوّل أي أموال بين الأطراف.',
+            'المنصة غير مسؤولة عن جودة السلع أو مصداقية الإعلانات أو أي نزاع مالي أو قانوني.',
+            'على كل طرف التحقق من البضاعة وهوية الطرف الآخر قبل أي دفع أو تسليم.',
+            'البيانات والتسجيلات المحلية تُحفظ على جهاز المستخدم ولا يتم بيعها أو مشاركتها.'
+          ]
+        },
+        en: {
+          brandName: 'Razif Zarif', pageTitle: 'Razif Zarif | رزيف زريف — Direct Trading Platform',
+          navMarketplace: 'Marketplace', navRecorder: 'Call Recorder', navArchive: 'Archive',
+          addListing: 'New Listing', postShort: 'Post', recordShort: 'Record', langSwitch: 'عربي',
+          heroTitle: 'Direct Trading Backed by Verified Media & Calls',
+          heroSubtitle: 'Razif Zarif connects factories, traders, farmers, and individuals in one marketplace. Every listing enforces at least 5 photos and a verified 10-second+ video, paired with a voice agreement recorder and smart archive.',
+          heroCtaPrimary: 'Publish Verified Listing', heroCtaSecondary: 'Record Deal Call',
+          kpiActive: 'Active Listings', kpiVerified: 'Video Verification', kpiRecordings: 'Saved Calls', kpiArchived: 'Archive Items',
+          searchPlaceholder: 'Search by product, city, seller, or category...', searchBtn: 'Search', backToSearchLabel: 'Back to search bar',
+          allRoles: 'All Parties', allCategories: 'All Categories',
+          noListingsTitle: 'No matching listings found', noListingsHint: 'Try adjusting your search or filters, or publish a new verified listing.', resetFilters: 'Reset Filters',
+          verifiedVideoBadge: 'Verified Video • 10s+', photosCountLabel: 'photos',
+          inspectBtn: 'Inspect', recordCallBtn: 'Record Call', archiveBtn: 'Archive', restoreBtn: 'Restore', markCompletedBtn: 'Complete',
+          deleteBtn: 'Delete', confirmDelete: 'Confirm Delete', cancelBtn: 'Cancel', closeBtn: 'Close',
+          galleryTab: 'Photo Gallery', videoTab: 'Verified Video', sellerLabel: 'Publisher', roleLabel: 'Role', quantityLabel: 'Quantity', locationLabel: 'Location', phoneLabel: 'Contact', publishedLabel: 'Published', changeStatusLabel: 'Deal Status',
+          createModalTitle: 'Publish Verified Listing', createModalSubtitle: 'At least 5 photos and a 10s+ video are required to publish.',
+          fieldTitle: 'Listing Title', fieldTitlePlaceholder: 'e.g. Extra Virgin Olive Oil', fieldRole: 'Publisher Role', fieldCategory: 'Category', fieldPrice: 'Price', fieldCurrency: 'Currency', fieldQuantity: 'Quantity / Unit', fieldQuantityPlaceholder: 'e.g. 1,200 L', fieldLocation: 'City / Country', fieldLocationPlaceholder: 'e.g. Sfax, Tunisia', fieldSeller: 'Seller / Company', fieldSellerPlaceholder: 'e.g. Al-Noor Estates', fieldPhone: 'Phone Number', fieldPhonePlaceholder: '+216 00 000 000', fieldDescription: 'Description', fieldDescriptionPlaceholder: 'Grade, packaging, delivery terms...',
+          photosSectionTitle: 'Mandatory Photos', photosDropHint: 'Drag photos here or browse files', uploadPhotosBtn: 'Select Photos', capturePhotoBtn: 'Capture Photo', photosShortError: 'Min 5 photos', photosReadyLabel: 'Photo check passed',
+          videoSectionTitle: 'Mandatory Video (10s+)', videoRuleHint: 'Upload or record live; clips under 10s are rejected.',
+          uploadVideoTab: 'Upload Video', recordVideoTab: 'Record Camera', chooseVideoBtn: 'Choose Video File',
+          readingVideoDuration: 'Reading duration...', videoTooShortError: 'Rejected: {sec}s detected; minimum is 10s.', videoValidLabel: 'Valid video ({sec}s)', videoReadError: 'Could not read video file.',
+          startCameraBtn: 'Open Camera', startVideoRecBtn: 'Start Recording', stopVideoRecBtn: 'Stop Recording', retakeVideoBtn: 'Retake', cameraPermissionError: 'Camera denied or unavailable.',
+          thresholdReached: '10s reached — safe to stop', thresholdRemaining: '{sec}s remaining for 10s min',
+          publishBtn: 'Publish Listing', saveDraftBtn: 'Save Draft', completionLabel: 'Completion',
+          checklistPhotos: 'Photos (min 5)', checklistVideo: 'Video (min 10s)', checklistFields: 'Core fields (title, price, seller)', publishBlockedHint: 'Complete required checks to publish.',
+          recorderTitle: 'Call & Voice Agreement Recorder', recorderSubtitle: 'Record negotiations in-browser with a live golden waveform and save to the archive.',
+          micIdleStatus: 'Ready to record', micRecordingStatus: 'Recording', micPausedStatus: 'Paused', micStoppedStatus: 'Complete — ready to save',
+          micErrorTitle: 'Microphone unavailable', micErrorDesc: 'Allow microphone permission and retry.', micUnsupported: 'Audio recording not supported.',
+          startRecBtn: 'Start', pauseRecBtn: 'Pause', resumeRecBtn: 'Resume', stopRecBtn: 'Stop', discardRecBtn: 'Discard',
+          saveRecordingTitleLabel: 'Title', saveRecordingTitlePlaceholder: 'e.g. Price & delivery terms', partyNameLabel: 'Counterparty', partyNamePlaceholder: 'e.g. Al-Madar Co.', linkListingLabel: 'Link Listing', noListingLink: 'No link', notesLabel: 'Notes', notesPlaceholder: 'Summary of agreed terms...',
+          saveToArchiveBtn: 'Save to Archive', downloadAudioBtn: 'Download', savedSuccessToast: 'Recording saved to archive.', recentRecordingsTitle: 'Saved Recordings', noRecordingsYet: 'No call recordings saved yet.',
+          archiveTitle: 'Smart Archive', archiveSubtitle: 'Manage archived listings, calls, completed deals, and drafts with CSV / JSON export.',
+          filterAll: 'All', filterArchivedListings: 'Archived', filterRecordings: 'Calls', filterCompleted: 'Completed', filterDrafts: 'Drafts',
+          archiveSearchPlaceholder: 'Search archive...', exportJsonBtn: 'Export JSON', exportCsvBtn: 'Export CSV',
+          archiveEmptyTitle: 'No records here', archiveEmptyHint: 'Archived listings and recordings appear here.',
+          listingKindLabel: 'Listing', recordingKindLabel: 'Call', exportSingleBtn: 'Export', linkedToLabel: 'Linked to',
+          footerNote: 'Data and recordings are stored locally on your device for full privacy.', footerBrand: 'Razif Zarif — Direct Trading Platform',
+          showcaseLabel: 'Verified Inspection Reel', playBtn: 'Play', pauseBtn: 'Pause',
+          toastListingPublished: 'Media verified and listing published.', toastListingDraft: 'Draft saved to archive.', toastListingArchived: 'Moved to archive.', toastListingRestored: 'Restored to marketplace.', toastListingCompleted: 'Marked as completed.', toastItemDeleted: 'Permanently deleted.', toastExportReady: 'Export file downloaded.', toastVideoLinked: 'Recording linked to listing.',
+          copySummaryBtn: 'Copy Summary', copiedSummaryBtn: 'Copied', dataSaverLabel: 'Data Saver', dataSaverOn: 'ON', dataSaverOff: 'OFF', dataSaverLoadVideo: 'Load Video (Data Saver)',
+          adBadge: 'Ad', adPlaceholderHint: 'Reserved sponsor placement',
+          settingsTitle: 'Settings', settingsTab: 'Preferences', privacyTab: 'Privacy & Disclaimer', settingsLangLabel: 'Language',
+          settingsNameLabel: 'Name / Business (Optional)', settingsNamePlaceholder: 'e.g. Al-Noor Trading', settingsRoleLabel: 'Activity Type', settingsCityLabel: 'City (Optional)', settingsCityPlaceholder: 'e.g. Sfax, Dubai', settingsPhoneLabel: 'Phone (Optional)', settingsPhonePlaceholder: '+216 00 000 000',
+          settingsSavedHint: 'Saved locally on your device.', settingsSaveBtn: 'Save Settings',
+          settingsClearCallsTitle: 'Local Call Recordings', settingsClearCallsDesc: 'Permanently deletes all saved call recordings.', settingsClearCallsBtn: 'Clear Recordings', settingsClearCallsConfirm: 'Delete all recordings permanently?', settingsConfirmClearBtn: 'Confirm Clear',
+          toastSettingsSaved: 'Settings saved locally.', toastRecordingsCleared: 'Call recordings cleared.',
+          privacyFooterLink: 'Privacy Policy & Disclaimer', privacyTitle: 'Privacy Policy & Disclaimer',
+          privacyPoints: [
+            'The platform acts strictly as a listing, communication, and documentation intermediary and does not receive, hold, or transfer any funds between parties.',
+            'The platform is not responsible for the quality of goods, the accuracy of listings, or any financial or legal dispute.',
+            'Each party must verify the goods and the identity of the other party before making any payment or delivery.',
+            'Local data and recordings are stored on the user’s device and are never sold or shared.'
+          ]
+        }
+      };
+
+      function makeArt(kind, code) {
+        var motifs = {
+          olive: '<circle cx="310" cy="215" r="78" fill="#D4AF37" fill-opacity="0.14" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2"/><rect x="215" y="160" width="54" height="125" rx="14" fill="#171B26" stroke="#D4AF37" stroke-width="2.2"/><rect x="230" y="128" width="24" height="32" rx="6" fill="#D4AF37"/><rect x="335" y="148" width="90" height="138" rx="14" fill="#141821" stroke="#F5C542" stroke-width="2.2"/>',
+          cnc: '<circle cx="320" cy="200" r="82" fill="none" stroke="#D4AF37" stroke-width="14" stroke-dasharray="18 14"/><circle cx="320" cy="200" r="52" fill="#141821" stroke="#FFD970" stroke-width="3"/><circle cx="320" cy="200" r="20" fill="#0B0D12" stroke="#D4AF37" stroke-width="3"/>',
+          coffee: '<rect x="210" y="138" width="110" height="145" rx="22" fill="#1A1612" stroke="#D4AF37" stroke-width="2.2"/><rect x="342" y="158" width="102" height="125" rx="8" fill="#141821" stroke="#D4AF37" stroke-width="2"/>',
+          solar: '<g transform="skewX(-16) translate(70 0)"><rect x="185" y="118" width="270" height="162" rx="8" fill="#101725" stroke="#D4AF37" stroke-width="2.5"/><path d="M185 172h270M185 226h270M252 118v162M320 118v162M388 118v162" stroke="#F5C542" stroke-opacity="0.42" stroke-width="1.6"/></g>',
+          dates: '<rect x="188" y="142" width="264" height="124" rx="16" fill="#14151B" stroke="#D4AF37" stroke-width="2.4"/><ellipse cx="252" cy="204" rx="22" ry="13" fill="#B89122"/><ellipse cx="320" cy="204" rx="22" ry="13" fill="#D4AF37"/><ellipse cx="388" cy="204" rx="22" ry="13" fill="#B89122"/>',
+          tech: '<rect x="215" y="112" width="215" height="136" rx="12" fill="#12151E" stroke="#D4AF37" stroke-width="2.4"/><rect x="260" y="268" width="125" height="10" rx="5" fill="#D4AF37"/><rect x="150" y="138" width="48" height="140" rx="8" fill="#171B26" stroke="#D4AF37" stroke-width="2"/>'
+        };
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400"><rect width="640" height="400" fill="#0E1118"/><circle cx="320" cy="200" r="150" fill="none" stroke="#D4AF37" stroke-opacity="0.1" stroke-width="1"/>' + (motifs[kind] || motifs.olive) + '<text x="320" y="362" text-anchor="middle" fill="#D4AF37" fill-opacity="0.72" font-family="monospace" font-size="14" letter-spacing="3">' + code + ' • RAZIF ZARIF</text></svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function makeAngles(url, posArr) {
+        return posArr.map(function (a) { return { url: url, labelAr: a[0], labelEn: a[1], objectPosition: a[2], scale: a[3] }; });
+      }var SAMPLE_LISTINGS = [
+        { id: 'sample-olive-oil-01', titleAr: 'زيت زيتون بكر ممتاز — عبوات تصدير وبرميل 60 لتر', titleEn: 'Extra Virgin Olive Oil — Export Bottles & 60L Drum', descriptionAr: 'دفعة زيت زيتون بكر ممتاز معصور على البارد مع عبوات زجاجية داكنة وبرميل ستانلس ستيل مختوم للتصدير.', descriptionEn: 'Cold-pressed extra virgin olive oil in dark UV glass bottles and a sealed 60L stainless export drum.', role: 'farmer', category: 'agriculture', status: 'active', price: 1850, currency: 'USD', quantityAr: '240 لتر (4 براميل)', quantityEn: '240 L (4 drums)', locationAr: 'صفاقس، تونس', locationEn: 'Sfax, Tunisia', sellerNameAr: 'ضيعات الساحل للتصدير', sellerNameEn: 'Sahel Estate Exports', phone: '+216 74 000 412', photos: makeAngles(makeArt('olive', 'AGRI-OLIVE-01'), [['اللقطة الكاملة', 'Full View', '50% 50%', 1], ['عبوات الزجاج', 'Glass Bottles', '36% 48%', 1.4], ['برميل التصدير', 'Export Drum', '64% 52%', 1.4], ['الأغطية الذهبية', 'Gold Caps', '38% 36%', 1.6], ['بطاقة الدفعة', 'Batch Label', '60% 60%', 1.5]]), video: { durationSec: 12, sourceType: 'showcase', posterUrl: makeArt('olive', 'AGRI-OLIVE-01'), verified: true }, createdAt: '2026-12-20T09:15:00.000Z', updatedAt: '2026-12-20T09:15:00.000Z', isSample: true },
+        { id: 'sample-cnc-parts-02', titleAr: 'مكونات ألمنيوم ونحاس مصنّعة بتقنية CNC الدقيقة', titleEn: 'Precision CNC Machined Aluminum & Brass Assemblies', descriptionAr: 'إنتاج مباشر من المصنع لقطع غيار وتروس ميكانيكية بدقة ±0.01 مم متاح لعقود B2B.', descriptionEn: 'Factory-direct lot of 7075 aluminum gears and brass pneumatic fittings for B2B contracts.', role: 'factory', category: 'industrial', status: 'active', price: 4200, currency: 'EUR', quantityAr: '500 طقم صناعي', quantityEn: '500 kits', locationAr: 'الدمام، السعودية', locationEn: 'Dammam, Saudi Arabia', sellerNameAr: 'مصنع الدقة الخليجية', sellerNameEn: 'Gulf Precision Works', phone: '+966 13 000 882', photos: makeAngles(makeArt('cnc', 'IND-CNC-02'), [['الطقم الكامل', 'Full Kit', '50% 50%', 1], ['تسنين الترس', 'Gear Teeth', '50% 48%', 1.45], ['وصلات النحاس', 'Brass Coupler', '35% 55%', 1.5], ['الحوامل', 'Brackets', '65% 42%', 1.5], ['فحص الدقة', 'Tolerance', '50% 50%', 1.65]]), video: { durationSec: 15, sourceType: 'showcase', posterUrl: makeArt('cnc', 'IND-CNC-02'), verified: true }, createdAt: '2026-12-22T14:30:00.000Z', updatedAt: '2026-12-22T14:30:00.000Z', isSample: true },
+        { id: 'sample-coffee-wholesale-03', titleAr: 'بن أرابيكا محمص مختص — أكياس جملة وصناديق تصدير', titleEn: 'Specialty Arabica Coffee Beans — Wholesale Sacks', descriptionAr: 'شحنة جملة من بن أرابيكا مختص معبأة في أكياس خيش مهوّاة وصناديق تصدير 60 كجم.', descriptionEn: 'Wholesale allocation of specialty roasted Arabica coffee packed in burlap sacks and export crates.', role: 'trader', category: 'commodities', status: 'active', price: 3650, currency: 'USD', quantityAr: '600 كجم (10 صناديق)', quantityEn: '600 kg (10 crates)', locationAr: 'دبي، الإمارات', locationEn: 'Dubai, UAE', sellerNameAr: 'المتحدة لتجارة البن', sellerNameEn: 'United Roastery Trade', phone: '+971 4 000 519', photos: makeAngles(makeArt('coffee', 'TRD-COFFEE-03'), [['المستودع', 'Overview', '50% 50%', 1], ['أكياس الخيش', 'Burlap Sacks', '38% 55%', 1.45], ['صناديق التصدير', 'Crates', '64% 55%', 1.45], ['ختم الجودة', 'Quality Seal', '42% 45%', 1.55], ['التحميص', 'Roast Grain', '50% 60%', 1.6]]), video: { durationSec: 14, sourceType: 'showcase', posterUrl: makeArt('coffee', 'TRD-COFFEE-03'), verified: true }, createdAt: '2026-12-23T10:00:00.000Z', updatedAt: '2026-12-23T10:00:00.000Z', isSample: true },
+        { id: 'sample-solar-panels-04', titleAr: 'ألواح طاقة شمسية أحادية البلورة — منصات صناعية', titleEn: 'Monocrystalline Solar Panels — Industrial Pallets', descriptionAr: 'ألواح فوتوضوئية سوداء عالية الكفاءة جاهزة للتحميل الفوري لمشاريع المصانع والمزارع.', descriptionEn: 'High-efficiency monocrystalline photovoltaic modules staged on pallets for immediate dispatch.', role: 'factory', category: 'energy', status: 'active', price: 12800, currency: 'USD', quantityAr: '4 منصات (120 لوحاً)', quantityEn: '4 pallets (120 panels)', locationAr: 'عمّان، الأردن', locationEn: 'Amman, Jordan', sellerNameAr: 'أفق الطاقة الصناعية', sellerNameEn: 'Horizon Solar Industry', phone: '+962 6 000 321', photos: makeAngles(makeArt('solar', 'ENG-SOLAR-04'), [['المنصات', 'Pallet Array', '50% 50%', 1], ['المصطف', 'Alignment', '36% 46%', 1.4], ['التكديس', 'Shipping Lots', '62% 52%', 1.4], ['الإطار', 'Frame', '44% 38%', 1.55], ['الخلايا', 'Cell Surface', '55% 60%', 1.55]]), video: { durationSec: 16, sourceType: 'showcase', posterUrl: makeArt('solar', 'ENG-SOLAR-04'), verified: true }, createdAt: '2026-12-24T11:20:00.000Z', updatedAt: '2026-12-24T11:20:00.000Z', isSample: true },
+        { id: 'sample-medjool-dates-05', titleAr: 'تمور مجدول فاخرة — علب هدايا جملة بلمسات ذهبية', titleEn: 'Premium Medjool Dates — Gold Gift Boxes', descriptionAr: 'محصول الموسم الجديد مفروز يدوياً ومعبأ في علب تصدير سوداء مطفية ببطانة ذهبية.', descriptionEn: 'Fresh-harvest jumbo Medjool dates packed in matte obsidian gift boxes with metallic gold lining.', role: 'farmer', category: 'agriculture', status: 'completed', price: 7400, currency: 'SAR', quantityAr: '300 صندوق', quantityEn: '300 boxes', locationAr: 'العلا، السعودية', locationEn: 'AlUla, Saudi Arabia', sellerNameAr: 'مزارع نخيل الواحة', sellerNameEn: 'Oasis Palm Farms', phone: '+966 14 000 774', photos: makeAngles(makeArt('dates', 'AGRI-DATES-05'), [['العلب والتمور', 'Box View', '50% 50%', 1], ['الحبات', 'Close-Up', '50% 52%', 1.55], ['الإغلاق الذهبي', 'Gold Clasp', '36% 42%', 1.5], ['الترتيب الداخلي', 'Inner Tray', '64% 52%', 1.5], ['العينات', 'Samples', '50% 56%', 1.6]]), video: { durationSec: 11, sourceType: 'showcase', posterUrl: makeArt('dates', 'AGRI-DATES-05'), verified: true }, createdAt: '2026-12-18T16:40:00.000Z', updatedAt: '2026-12-21T08:10:00.000Z', isSample: true },
+        { id: 'sample-studio-pc-06', titleAr: 'محطة عمل احترافية مع شاشة مرجعية وميكروفون', titleEn: 'Pro Aluminum Workstation, Monitor & Studio Mic', descriptionAr: 'بيع مباشر من المالك الأول (P2P) بحالة ممتازة مع شاشة احترافية وميكروفون استوديو.', descriptionEn: 'Single-owner P2P sale: aluminum workstation tower, calibrated display, and studio mic.', role: 'individual', category: 'tech', status: 'active', price: 2950, currency: 'USD', quantityAr: 'طقم كامل واحد', quantityEn: '1 complete bundle', locationAr: 'تونس العاصمة', locationEn: 'Tunis, Tunisia', sellerNameAr: 'طارق المنصوري', sellerNameEn: 'Tarek Mansouri', phone: '+216 98 000 105', photos: makeAngles(makeArt('tech', 'P2P-TECH-06'), [['المكتب الكامل', 'Full Desk', '50% 50%', 1], ['الهيكل', 'Tower', '28% 52%', 1.5], ['الشاشة', 'Monitor', '52% 42%', 1.4], ['الميكروفون', 'Studio Mic', '72% 48%', 1.5], ['القاعدة', 'Base', '52% 62%', 1.55]]), video: { durationSec: 13, sourceType: 'showcase', posterUrl: makeArt('tech', 'P2P-TECH-06'), verified: true }, createdAt: '2026-12-25T13:10:00.000Z', updatedAt: '2026-12-25T13:10:00.000Z', isSample: true }
+      ];
+
+      function esc(str) {
+        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function getRefCode(kind, id, existing) {
+        if (existing && String(existing).trim()) return existing;
+        var hash = 0; var s = String(id || '');
+        for (var i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+        return (kind === 'listing' ? 'RZF-AD-' : 'RZF-CL-') + String((hash % 9000) + 1000);
+      }
+      function formatDuration(sec, tenths) {
+        var safe = Math.max(0, Number.isFinite(sec) ? sec : 0);
+        var base = String(Math.floor(safe / 60)).padStart(2, '0') + ':' + String(Math.floor(safe % 60)).padStart(2, '0');
+        return tenths ? base + '.' + Math.floor((safe % 1) * 10) : base;
+      }
+      function formatPrice(price, currency, lang) {
+        var num = Number(price) || 0;
+        return new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: num % 1 === 0 ? 0 : 2 }).format(num) + ' ' + CURRENCY_LABELS[currency][lang];
+      }
+      function formatDate(iso, lang) {
+        try { return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)); }
+        catch (e) { return String(iso || '').slice(0, 10); }
+      }
+      function formatBytes(b) {
+        if (!Number.isFinite(b) || b <= 0) return '0 KB';
+        return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+      }
+      function revokeUrl(u) { if (u && typeof u === 'string' && u.indexOf('blob:') === 0) { try { URL.revokeObjectURL(u); } catch (e) {} } }
+      function downloadBlob(blob, name) {
+        var url = URL.createObjectURL(blob); var a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(function () { revokeUrl(url); }, 1000);
+      }
+      function readVideoDuration(file) {
+        return new Promise(function (resolve, reject) {
+          var tempUrl = URL.createObjectURL(file); var v = document.createElement('video');
+          v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+          var done = false; var timer;
+          function finish(cb) {
+            if (done) return; done = true; window.clearTimeout(timer);
+            v.onloadedmetadata = null; v.ontimeupdate = null; v.onerror = null;
+            v.removeAttribute('src'); v.load(); URL.revokeObjectURL(tempUrl); cb();
+          }
+          timer = window.setTimeout(function () { finish(function () { reject(new Error('timeout')); }); }, 10000);
+          v.onloadedmetadata = function () {
+            if (v.duration === Infinity || Number.isNaN(v.duration)) {
+              v.currentTime = 1e101;
+              v.ontimeupdate = function () { finish(function () { resolve(Number.isFinite(v.duration) ? v.duration : 0); }); };
+            } else { finish(function () { resolve(v.duration); }); }
+          };
+          v.onerror = function () { finish(function () { reject(new Error('decode')); }); };
+          v.src = tempUrl;
+        });
+      }
+
+      // LocalStorage helpers (safe fallback across all browsers and origins)
+      var LS_LANG = 'razif_ui_lang', LS_SAVER = 'razif_data_saver', LS_PREFS = 'razif_user_prefs', LS_DEL = 'razif_deleted_ids', LS_STATUS = 'razif_sample_status';
+      function lsGet(k, def) { try { var v = localStorage.getItem(k); return v == null ? def : v; } catch (e) { return def; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function lsGetJson(k, def) { try { var r = lsGet(k, null); return r ? JSON.parse(r) : def; } catch (e) { return def; } }
+
+      // IndexedDB persistence for real binary media blobs
+      var DB_NAME = 'razif_platform_db', DB_VER = 1, dbPromise = null;
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error('no_idb')); return; }
+          var req = indexedDB.open(DB_NAME, DB_VER);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('listings')) db.createObjectStore('listings', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('recordings')) db.createObjectStore('recordings', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs');
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { dbPromise = null; reject(req.error); };
+        });
+        return dbPromise;
+      }
+      function idbGet(st, k) { return new Promise(function (res) { var r = st.get(k); r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(undefined); }; }); }
+      function idbTxDone(tx) { return new Promise(function (res, rej) { tx.oncomplete = res; tx.onerror = function () { rej(tx.error); }; }); }
+
+      async function saveListingDB(meta, photos, video) {
+        var db = await openDB();
+        var tx = db.transaction(['listings', 'blobs'], 'readwrite');
+        var bs = tx.objectStore('blobs');
+        var keys = [];
+        photos.forEach(function (p, i) { var k = 'p_' + meta.id + '_' + i; bs.put(p.blob, k); keys.push({ key: k, labelAr: p.labelAr, labelEn: p.labelEn }); });
+        var vk = 'v_' + meta.id; bs.put(video.blob, vk);
+        tx.objectStore('listings').put(Object.assign({}, meta, { photoKeys: keys, videoKey: vk, videoMeta: { durationSec: video.durationSec, sourceType: 'blob', verified: video.durationSec >= MIN_VIDEO_SECONDS, posterUrl: '' } }));
+        await idbTxDone(tx);
+      }
+      async function loadListingsDB() {
+        try {
+          var db = await openDB(); var tx = db.transaction(['listings', 'blobs'], 'readonly');
+          var bs = tx.objectStore('blobs');
+          var recs = await new Promise(function (res) { var r = tx.objectStore('listings').getAll(); r.onsuccess = function () { res(r.result || []); }; r.onerror = function () { res([]); }; });
+          var out = [];
+          for (var i = 0; i < recs.length; i++) {
+            var rec = recs[i]; var photos = [];
+            for (var j = 0; j < (rec.photoKeys || []).length; j++) {
+              var pk = rec.photoKeys[j]; var pb = await idbGet(bs, pk.key);
+              photos.push({ url: pb ? URL.createObjectURL(pb) : '', labelAr: pk.labelAr, labelEn: pk.labelEn, isBlob: Boolean(pb) });
+            }
+            var vb = rec.videoKey ? await idbGet(bs, rec.videoKey) : null;
+            var obj = Object.assign({}, rec); delete obj.photoKeys; delete obj.videoKey; delete obj.videoMeta;
+            obj.photos = photos;
+            obj.video = Object.assign({}, rec.videoMeta, { posterUrl: photos[0] ? photos[0].url : '', url: vb && vb.size > 0 ? URL.createObjectURL(vb) : '' });
+            out.push(obj);
+          }
+          return out.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+        } catch (e) { return []; }
+      }
+      async function deleteListingDB(id) {
+        try {
+          var db = await openDB(); var tx = db.transaction(['listings', 'blobs'], 'readwrite');
+          var ls = tx.objectStore('listings'), bs = tx.objectStore('blobs');
+          var ex = await idbGet(ls, id);
+          if (ex) { (ex.photoKeys || []).forEach(function (p) { bs.delete(p.key); }); if (ex.videoKey) bs.delete(ex.videoKey); ls.delete(id); }
+          await idbTxDone(tx);
+        } catch (e) {}
+      }
+      async function updateListingStatusDB(id, status, isSample) {
+        if (isSample) { var map = lsGetJson(LS_STATUS, {}); map[id] = status; lsSet(LS_STATUS, JSON.stringify(map)); return; }
+        try {
+          var db = await openDB(); var tx = db.transaction('listings', 'readwrite'); var st = tx.objectStore('listings');
+          var ex = await idbGet(st, id);
+          if (ex) { ex.status = status; ex.updatedAt = new Date().toISOString(); st.put(ex); }
+          await idbTxDone(tx);
+        } catch (e) {}
+      }
+      async function saveRecDB(meta, blob) {
+        var db = await openDB(); var tx = db.transaction(['recordings', 'blobs'], 'readwrite');
+        var ak = 'a_' + meta.id; tx.objectStore('blobs').put(blob, ak);
+        tx.objectStore('recordings').put(Object.assign({}, meta, { sizeBytes: blob.size, audioKey: ak }));
+        await idbTxDone(tx);
+      }
+      async function loadRecsDB() {
+        try {
+          var db = await openDB(); var tx = db.transaction(['recordings', 'blobs'], 'readonly'); var bs = tx.objectStore('blobs');
+          var recs = await new Promise(function (res) { var r = tx.objectStore('recordings').getAll(); r.onsuccess = function () { res(r.result || []); }; r.onerror = function () { res([]); }; });
+          var out = [];
+          for (var i = 0; i < recs.length; i++) {
+            var r = recs[i]; var ab = await idbGet(bs, r.audioKey);
+            var obj = Object.assign({}, r); delete obj.audioKey; obj.audioUrl = ab ? URL.createObjectURL(ab) : ''; out.push(obj);
+          }
+          return out.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+        } catch (e) { return []; }
+      }
+      async function deleteRecDB(id) {
+        try {
+          var db = await openDB(); var tx = db.transaction(['recordings', 'blobs'], 'readwrite');
+          var rs = tx.objectStore('recordings'), bs = tx.objectStore('blobs');
+          var ex = await idbGet(rs, id); if (ex) { bs.delete(ex.audioKey); rs.delete(id); }
+          await idbTxDone(tx);
+        } catch (e) {}
+      }
+      async function clearRecsDB() {
+        try {
+          var db = await openDB(); var tx = db.transaction(['recordings', 'blobs'], 'readwrite');
+          var rs = tx.objectStore('recordings'), bs = tx.objectStore('blobs');
+          var all = await new Promise(function (res) { var r = rs.getAll(); r.onsuccess = function () { res(r.result || []); }; r.onerror = function () { res([]); }; });
+          all.forEach(function (x) { bs.delete(x.audioKey); }); rs.clear(); await idbTxDone(tx);
+        } catch (e) {}
+      }
+
+      // Export helpers
+      function exportJson(listings, recs) {
+        var payload = {
+          platform: 'RAZIF ZARIF', exportedAt: new Date().toISOString(),
+          listings: listings.map(function (l) { var c = Object.assign({}, l); delete c.photos; delete c.video; c.refCode = getRefCode('listing', l.id); c.photoCount = (l.photos || []).length; c.videoDurationSec = Math.round(((l.video && l.video.durationSec) || 0) * 10) / 10; return c; }),
+          recordings: recs.map(function (r) { var c = Object.assign({}, r); delete c.audioUrl; c.refCode = getRefCode('recording', r.id); return c; })
+        };
+        downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }), 'razif-zarif-archive-' + new Date().toISOString().slice(0, 10) + '.json');
+      }
+      function exportCsv(entries, lang) {
+        var cell = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+        var rows = entries.map(function (e) {
+          if (e.kind === 'listing') { var l = e.data; return [getRefCode('listing', l.id), 'listing', lang === 'ar' ? l.titleAr : l.titleEn, lang === 'ar' ? l.sellerNameAr : l.sellerNameEn, l.status, l.price + ' ' + l.currency, Math.round((l.video && l.video.durationSec) || 0), String(l.updatedAt || '').slice(0, 10)].map(cell).join(','); }
+          var r = e.data; return [getRefCode('recording', r.id), 'recording', r.title, r.partyName, 'saved', '', Math.round(r.durationSec || 0), String(r.createdAt || '').slice(0, 10)].map(cell).join(',');
+        });
+        downloadBlob(new Blob(['\uFEFF' + ['RefCode,Type,Title,Party,Status,Price,DurationSec,Date'].concat(rows).join('\n')], { type: 'text/csv;charset=utf-8' }), 'razif-zarif-archive-' + new Date().toISOString().slice(0, 10) + '.csv');
+      }
+
+      // Application state
+      var state = {
+        lang: lsGet(LS_LANG, 'ar') === 'en' ? 'en' : 'ar',
+        activeTab: 'marketplace',
+        dataSaver: lsGet(LS_SAVER, '0') === '1',
+        userPrefs: lsGetJson(LS_PREFS, { displayName: '', role: 'trader', city: '', phone: '' }),
+        listings: [],
+        recordings: [],
+        searchQuery: '', roleFilter: 'all', categoryFilter: 'all',
+        archiveFilter: 'all', archiveSearch: '',
+        showFloatingSearch: false, confirmDeleteId: null, toastTimer: null,
+        selectedListingId: null, detailTab: 'gallery', detailPhotoIdx: 0, detailVideoUnlocked: false, detailConfirmPhotoIdx: null,
+        showcasePlaying: false, showcaseElapsed: 0, showcaseTimer: null, copiedSummary: false,
+        createOpen: false, draft: null, settingsOpen: false, settingsTab: 'settings', confirmClearCalls: false,
+        recStatus: 'idle', recElapsed: 0, recBlob: null, recUrl: '', recMime: 'audio/webm', recError: '',
+        recTitle: '', recParty: '', recLinkedId: '', recNotes: '',
+        recMR: null, recStream: null, recCtx: null, recAnalyser: null, recChunks: [], recTimer: null, recRaf: null
+      };
+
+      function t() { return COPY[state.lang]; }
+      function getDeletedSet() { return new Set(lsGetJson(LS_DEL, [])); }
+      function markDeletedLocal(id) { var arr = lsGetJson(LS_DEL, []); if (arr.indexOf(id) === -1) { arr.push(id); lsSet(LS_DEL, JSON.stringify(arr)); } }
+      function getActiveListings() { return state.listings.filter(function (l) { return l.status === 'active'; }); }
+      function getArchiveCount() { return state.listings.filter(function (l) { return l.status !== 'active'; }).length + state.recordings.length; }
+      function showToast(msg) {
+        var r = document.getElementById('toast-root');
+        r.innerHTML = '<div class="toast animate-in"><span style="color:var(--emerald);display:flex">' + ICONS.check + '</span><span>' + esc(msg) + '</span></div>';
+        if (state.toastTimer) window.clearTimeout(state.toastTimer);
+        state.toastTimer = window.setTimeout(function () { r.innerHTML = ''; }, 3200);
+      }
+
+      function applyMergedSamples(userListings) {
+        var del = getDeletedSet();
+        var stMap = lsGetJson(LS_STATUS, {});
+        var samples = SAMPLE_LISTINGS.filter(function (s) { return !del.has(s.id); }).map(function (s) {
+          return stMap[s.id] ? Object.assign({}, s, { status: stMap[s.id] }) : s;
+        });
+        state.listings = (userListings || []).filter(function (u) { return !del.has(u.id); }).concat(samples);
+      }
+
+      function draftValidation(d) {
+        var pOk = d.photos.length >= MIN_PHOTOS;var vOk = Boolean(d.videoBlob) && d.videoDuration >= MIN_VIDEO_SECONDS;
+        var fOk = Boolean(d.title.trim() && Number(d.price) > 0 && d.seller.trim());
+        var pct = (pOk ? 35 : Math.min(34, Math.round((d.photos.length / MIN_PHOTOS) * 35))) + (vOk ? 35 : 0) + (fOk ? 30 : ((d.title.trim() ? 10 : 0) + (Number(d.price) > 0 ? 10 : 0) + (d.seller.trim() ? 10 : 0)));
+        return { pOk: pOk, vOk: vOk, fOk: fOk, canPublish: pOk && vOk && fOk, pct: Math.min(100, pct) };
+      }
+      function updateDraftUIStatus() {
+        if (!state.draft) return;
+        var v = draftValidation(state.draft);
+        var pub = document.querySelector('[data-action="draft-publish"]');
+        if (pub) pub.disabled = !v.canPublish || state.draft.submitting;
+        var fill = document.getElementById('draft-progress-fill'); if (fill) fill.style.width = v.pct + '%';
+        var pctEl = document.getElementById('draft-progress-pct'); if (pctEl) pctEl.textContent = v.pct + '%';
+        var fRow = document.getElementById('draft-check-fields'); if (fRow) fRow.className = 'check-row ' + (v.fOk ? 'ok' : '');
+      }
+      function makeDraft() {
+        return { title: '', role: state.userPrefs.role || 'trader', category: 'agriculture', price: '', currency: 'USD', quantity: '', location: state.userPrefs.city || '', seller: state.userPrefs.displayName || '', phone: state.userPrefs.phone || '', description: '', photos: [], videoTab: 'upload', videoBlob: null, videoUrl: '', videoDuration: 0, videoReading: false, videoError: '', camStream: null, camRec: null, camChunks: [], camRecording: false, camElapsed: 0, camTimer: null, camError: '', submitting: false };
+      }
+      function stopCam() {
+        if (!state.draft) return;
+        if (state.draft.camTimer) { window.clearInterval(state.draft.camTimer); state.draft.camTimer = null; }
+        if (state.draft.camRec && state.draft.camRec.state !== 'inactive') { try { state.draft.camRec.stop(); } catch (e) {} }
+        state.draft.camRec = null; state.draft.camRecording = false;
+        if (state.draft.camStream) { state.draft.camStream.getTracks().forEach(function (tr) { tr.stop(); }); state.draft.camStream = null; }
+      }
+      function cleanupDraft() {
+        if (!state.draft) return;
+        stopCam(); state.draft.photos.forEach(function (p) { revokeUrl(p.url); }); revokeUrl(state.draft.videoUrl);
+      }
+      function stopShowcase() { if (state.showcaseTimer) { window.clearInterval(state.showcaseTimer); state.showcaseTimer = null; } state.showcasePlaying = false; }
+      function stopRecHardware() {
+        if (state.recTimer) { window.clearInterval(state.recTimer); state.recTimer = null; }
+        if (state.recRaf) { window.cancelAnimationFrame(state.recRaf); state.recRaf = null; }
+        if (state.recStream) { state.recStream.getTracks().forEach(function (tr) { tr.stop(); }); state.recStream = null; }
+        if (state.recCtx) { try { state.recCtx.close(); } catch (e) {} state.recCtx = null; }
+        state.recAnalyser = null;
+      }
+      function drawWave() {
+        var c = document.getElementById('rec-waveform'); if (!c) return;
+        var ctx = c.getContext('2d'); var w = c.width = c.clientWidth || 500; var h = c.height = c.clientHeight || 128;
+        ctx.clearRect(0, 0, w, h);
+        if (state.recAnalyser && state.recStatus === 'recording') {
+          var arr = new Uint8Array(state.recAnalyser.frequencyBinCount);
+          state.recAnalyser.getByteTimeDomainData(arr);
+          ctx.lineWidth = 2.4; ctx.strokeStyle = '#FFD970'; ctx.beginPath();
+          var slice = w / arr.length;
+          for (var i = 0; i < arr.length; i++) { var y = (arr[i] / 128) * (h / 2); if (i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * slice, y); }
+          ctx.stroke();
+          state.recRaf = window.requestAnimationFrame(drawWave);
+        } else { ctx.strokeStyle = 'rgba(212,175,55,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke(); }
+      }
+
+      // Render functions
+      function renderHeader() {
+        var txt = t();
+        document.getElementById('site-header').innerHTML =
+          '<div class="container header-inner">' +
+            '<button type="button" class="brand-btn" data-action="go-home">' + BRAND_LOGO_SVG + '<span class="brand-wordmark gold-text">' + esc(txt.brandName) + '</span></button>' +
+            '<nav class="desktop-nav">' +
+              '<button type="button" class="nav-link ' + (state.activeTab === 'marketplace' ? 'active' : '') + '" data-action="tab" data-tab="marketplace">' + esc(txt.navMarketplace) + '</button>' +
+              '<button type="button" class="nav-link ' + (state.activeTab === 'recorder' ? 'active' : '') + '" data-action="tab" data-tab="recorder">' + esc(txt.navRecorder) + '</button>' +
+              '<button type="button" class="nav-link ' + (state.activeTab === 'archive' ? 'active' : '') + '" data-action="tab" data-tab="archive"><span>' + esc(txt.navArchive) + '</span><span class="mono tabular" style="font-size:0.72rem;color:var(--gold)">(' + getArchiveCount() + ')</span></button>' +
+            '</nav>' +
+            '<div class="header-actions">' +
+              '<button type="button" class="icon-btn" data-action="open-settings" data-stab="settings" title="' + esc(txt.settingsTitle) + '" aria-label="' + esc(txt.settingsTitle) + '">' + ICONS.settings + '</button>' +
+              '<button type="button" class="ghost-btn" data-action="toggle-lang" style="color:var(--gold-active)">' + ICONS.globe + '<span>' + esc(txt.langSwitch) + '</span></button>' +
+              '<button type="button" class="gold-btn" data-action="open-create">' + ICONS.plus + '<span class="header-cta-label">' + esc(txt.addListing) + '</span></button>' +
+            '</div>' +
+          '</div>';
+      }
+      function renderAdBanner() {
+        var el = document.getElementById('top-ad-banner');
+        var live = TOP_AD_CONFIG.enabled && TOP_AD_CONFIG.adClient && TOP_AD_CONFIG.adSlot;
+        if (!live && TOP_AD_CONFIG.hideWhenEmpty) { el.innerHTML = ''; return; }
+        el.innerHTML = '<div class="top-ad-box"><span class="top-ad-badge">' + esc(t().adBadge) + '</span><span class="top-ad-hint">' + esc(t().adPlaceholderHint) + '</span></div>';
+      }
+      function renderFooter() {
+        var txt = t();
+        document.getElementById('site-footer').innerHTML = '<div class="container footer-inner"><span style="font-weight:700;color:var(--muted)">' + esc(txt.footerBrand) + '</span><div class="footer-links"><span>' + esc(txt.footerNote) + '</span><button type="button" class="footer-link-btn" data-action="open-settings" data-stab="privacy">' + esc(txt.privacyFooterLink) + '</button><button type="button" class="footer-link-btn" style="text-decoration:none;color:var(--muted)" data-action="open-settings" data-stab="settings">' + esc(txt.settingsTitle) + '</button></div></div>';
+      }
+      function renderMobileNav() {
+        var txt = t();
+        document.getElementById('mobile-nav').innerHTML = '<div class="mobile-nav-grid">' +
+          '<button type="button" class="mobile-nav-btn ' + (state.activeTab === 'marketplace' ? 'active' : '') + '" data-action="tab" data-tab="marketplace">' + ICONS.store + '<span>' + esc(txt.navMarketplace) + '</span></button>' +
+          '<button type="button" class="mobile-nav-btn post" data-action="open-create">' + ICONS.plus + '<span>' + esc(txt.postShort) + '</span></button>' +
+          '<button type="button" class="mobile-nav-btn ' + (state.activeTab === 'recorder' ? 'active' : '') + '" data-action="tab" data-tab="recorder">' + ICONS.mic + '<span>' + esc(txt.recordShort) + '</span></button>' +
+          '<button type="button" class="mobile-nav-btn ' + (state.activeTab === 'archive' ? 'active' : '') + '" data-action="tab" data-tab="archive">' + ICONS.archive + '<span>' + esc(txt.navArchive) + '</span></button></div>';
+      }
+      function renderFloatingSearch() {
+        var btn = document.getElementById('floating-search-btn');
+        var show = state.activeTab === 'marketplace' && state.showFloatingSearch && !state.selectedListingId && !state.createOpen && !state.settingsOpen;
+        btn.classList.toggle('hidden', !show);
+        btn.innerHTML = ICONS.search + '<span>' + esc(t().searchBtn) + '</span>' + ICONS.arrowUp;
+      }
+
+      function renderMarketplace() {
+        var txt = t(); var lang = state.lang; var q = state.searchQuery.trim().toLowerCase();
+        var active = getActiveListings();
+        var filtered = active.filter(function (item) {
+          if (state.roleFilter !== 'all' && item.role !== state.roleFilter) return false;
+          if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
+          if (q) {
+            var hay = [item.titleAr, item.titleEn, item.descriptionAr, item.descriptionEn, item.locationAr, item.locationEn, item.sellerNameAr, item.sellerNameEn, getRefCode('listing', item.id)].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        var hasFilters = q.length > 0 || state.roleFilter !== 'all' || state.categoryFilter !== 'all';
+        var catOpts = '<option value="all">' + esc(txt.allCategories) + '</option>' + Object.keys(CATEGORY_LABELS).map(function (c) { return '<option value="' + c + '"' + (state.categoryFilter === c ? ' selected' : '') + '>' + esc(CATEGORY_LABELS[c][lang]) + '</option>'; }).join('');
+        var rolePills = '<button type="button" class="pill-btn ' + (state.roleFilter === 'all' ? 'active' : '') + '" data-action="role-filter" data-role="all">' + esc(txt.allRoles) + '</button>' + Object.keys(ROLE_LABELS).map(function (r) { return '<button type="button" class="pill-btn ' + (state.roleFilter === r ? 'active' : '') + '" data-action="role-filter" data-role="' + r + '">' + esc(ROLE_LABELS[r][lang]) + '</button>'; }).join('');
+        var cards = filtered.length === 0
+          ? '<div class="surface empty-state"><div style="color:var(--gold);opacity:0.65">' + ICONS.store + '</div><h2>' + esc(txt.noListingsTitle) + '</h2><p>' + esc(txt.noListingsHint) + '</p>' + (hasFilters ? '<button type="button" class="ghost-btn active" data-action="reset-filters">' + esc(txt.resetFilters) + '</button>' : '') + '</div>'
+          : '<div class="listings-grid">' + filtered.map(function (item) {
+              var title = lang === 'ar' ? item.titleAr : item.titleEn;
+              var desc = lang === 'ar' ? item.descriptionAr : item.descriptionEn;
+              var cover = (item.photos && item.photos[0] && item.photos[0].url) || '';
+              var conf = state.confirmDeleteId === item.id;
+              return '<article class="surface surface-hover listing-card animate-in">' +
+                '<div class="card-media" data-action="inspect" data-id="' + esc(item.id) + '" data-dtab="gallery">' +
+                  (cover ? '<img src="' + esc(cover) + '" alt="' + esc(title) + '" loading="lazy"/>' : '') +
+                  '<div class="card-media-overlay"></div>' +
+                  '<div class="media-badges-top"><span class="badge-chip emerald">' + ICONS.video + '<span>' + Math.round((item.video && item.video.durationSec) || 0) + 's</span></span><span class="badge-chip">' + ICONS.images + '<span>' + (item.photos ? item.photos.length : 0) + ' ' + esc(txt.photosCountLabel) + '</span></span></div>' +
+                  '<div class="media-badges-bottom"><span class="badge-chip" style="color:var(--ink)">' + esc(ROLE_LABELS[item.role][lang]) + '</span><span class="mono" style="font-size:0.65rem;color:var(--gold-active)">' + esc(getRefCode('listing', item.id)) + '</span></div>' +
+                '</div>' +
+                '<div class="card-body">' +
+                  '<div class="card-meta-row"><span>' + esc(CATEGORY_LABELS[item.category][lang]) + '</span><span style="display:inline-flex;align-items:center;gap:0.2rem">' + ICONS.pin + esc(lang === 'ar' ? item.locationAr : item.locationEn) + '</span></div>' +
+                  '<h3 class="card-title">' + esc(title) + '</h3>' +
+                  '<p class="card-desc">' + esc(desc) + '</p>' +
+                  '<div class="card-price-row"><span class="card-price gold-text tabular">' + esc(formatPrice(item.price, item.currency, lang)) + '</span><span class="card-qty">' + esc(lang === 'ar' ? item.quantityAr : item.quantityEn) + '</span></div>' +
+                  (conf
+                    ? '<div class="confirm-strip"><div style="font-size:0.75rem;color:var(--rose);font-weight:600">' + esc(txt.confirmDelete) + '?</div><div style="display:flex;gap:0.45rem"><button type="button" class="danger-solid" data-action="confirm-delete-listing" data-id="' + esc(item.id) + '">' + esc(txt.confirmDelete) + '</button><button type="button" class="ghost-btn" data-action="cancel-delete">' + esc(txt.cancelBtn) + '</button></div></div>'
+                    : '<div class="card-actions"><button type="button" class="gold-btn" data-action="inspect" data-id="' + esc(item.id) + '" data-dtab="gallery">' + esc(txt.inspectBtn) + '</button><button type="button" class="ghost-btn" data-action="record-for" data-id="' + esc(item.id) + '" title="' + esc(txt.recordCallBtn) + '">' + ICONS.mic + '</button><button type="button" class="ghost-btn" data-action="archive-listing" data-id="' + esc(item.id) + '" title="' + esc(txt.archiveBtn) + '">' + ICONS.archive + '</button><button type="button" class="danger-btn" data-action="ask-delete-listing" data-id="' + esc(item.id) + '" title="' + esc(txt.deleteBtn) + '">' + ICONS.trash + '</button></div>') +
+                '</div></article>';
+            }).join('') + '</div>';
+        return '<div class="stack-lg">' +
+          '<section id="search-section" class="surface search-toolbar animate-in">' +
+            '<form id="search-form" class="search-form">' +
+              '<div class="search-input-row"><div class="search-input-wrap"><span class="search-input-icon">' + ICONS.search + '</span><input id="search-input" type="search" class="input search-input" value="' + esc(state.searchQuery) + '" placeholder="' + esc(txt.searchPlaceholder) + '"/></div><button type="submit" class="gold-btn" style="min-height:44px">' + ICONS.search + '<span>' + esc(txt.searchBtn) + '</span></button></div>' +
+              '<select id="category-select" class="select search-cat-select">' + catOpts + '</select>' +
+              '<button type="button" class="ghost-btn ' + (state.dataSaver ? 'active' : '') + '" style="min-height:44px" data-action="toggle-datasaver">' + esc(txt.dataSaverLabel) + ': ' + esc(state.dataSaver ? txt.dataSaverOn : txt.dataSaverOff) + '</button>' +
+            '</form>' +
+            '<div class="role-pills-row"><div class="role-pills">' + rolePills + '</div>' + (hasFilters ? '<button type="button" class="reset-link" data-action="reset-filters">' + ICONS.close + '<span>' + esc(txt.resetFilters) + '</span></button>' : '') + '</div>' +
+          '</section>' +
+          '<section class="hero-section animate-in"><div class="hero-copy"><h1 class="hero-title">' + esc(txt.heroTitle) + '</h1><p class="hero-subtitle">' + esc(txt.heroSubtitle) + '</p><div class="hero-actions"><button type="button" class="gold-btn" data-action="open-create">' + ICONS.plus + '<span>' + esc(txt.heroCtaPrimary) + '</span></button><button type="button" class="ghost-btn" data-action="tab" data-tab="recorder"><span style="color:var(--gold-bright);display:flex">' + ICONS.mic + '</span><span>' + esc(txt.heroCtaSecondary) + '</span></button></div></div>' +
+            '<div class="kpi-grid"><div><div class="kpi-value gold-text tabular">' + active.length + '</div><div class="kpi-label">' + esc(txt.kpiActive) + '</div></div><div><div class="kpi-value tabular">100%</div><div class="kpi-label">' + esc(txt.kpiVerified) + '</div></div><div><div class="kpi-value tabular">' + state.recordings.length + '</div><div class="kpi-label">' + esc(txt.kpiRecordings) + '</div></div><div><div class="kpi-value tabular">' + getArchiveCount() + '</div><div class="kpi-label">' + esc(txt.kpiArchived) + '</div></div></div></section>' +
+          '<section id="listings-grid-section" class="listings-section">' + cards + '</section></div>';
+      }
+
+      function renderDetailModal() {
+        var l = state.listings.find(function (x) { return x.id === state.selectedListingId; }); if (!l) return '';
+        var txt = t(); var lang = state.lang; var photos = l.photos || [];
+        var idx = Math.min(state.detailPhotoIdx, Math.max(0, photos.length - 1)); var cp = photos[idx];
+        var media = '';
+        if (state.detailTab === 'gallery') {
+          media = '<div class="gallery-stage">' + (cp ? '<img src="' + esc(cp.url) + '" alt="" style="object-position:' + esc(cp.objectPosition || '50% 50%') + ';transform:scale(' + (cp.scale || 1) + ')"/>' : '') + '<div class="media-badges-bottom"><span class="badge-chip">' + esc((cp && (lang === 'ar' ? cp.labelAr : cp.labelEn)) || ('#' + (idx + 1))) + '</span><span class="badge-chip mono">' + (idx + 1) + '/' + photos.length + '</span></div></div>' +
+            '<div class="thumbs-row">' + photos.map(function (p, i) { return '<button type="button" class="thumb-btn ' + (i === idx ? 'active' : '') + '" data-action="detail-photo" data-idx="' + i + '"><img src="' + esc(p.url) + '" alt=""/></button>'; }).join('') + '</div>';
+        } else if (state.dataSaver && !state.detailVideoUnlocked) {
+          media = '<div class="gallery-stage" style="display:flex;align-items:center;justify-content:center"><button type="button" class="gold-btn" data-action="unlock-video">' + ICONS.play + '<span>' + esc(txt.dataSaverLoadVideo) + '</span></button></div>';
+        } else if (l.video && l.video.sourceType === 'blob' && l.video.url) {
+          media = '<div class="gallery-stage"><video src="' + esc(l.video.url) + '" controls playsinline style="object-fit:contain;background:#000"></video></div>';
+        } else {
+          var dur = Math.max(10, (l.video && l.video.durationSec) || 12);
+          var fi = photos.length ? Math.floor((state.showcaseElapsed / dur) * photos.length) % photos.length : 0;
+          var fr = photos[fi] || cp;
+          media = '<div class="gallery-stage">' + (fr ? '<img src="' + esc(fr.url) + '" alt="" style="object-position:' + esc(fr.objectPosition || '50% 50%') + ';transform:scale(' + (fr.scale || 1) + ')"/>' : '') + '<div class="media-badges-bottom"><span class="badge-chip">' + esc(txt.showcaseLabel) + '</span><span class="badge-chip mono">' + formatDuration(state.showcaseElapsed) + ' / ' + formatDuration(dur) + '</span></div></div>' +
+            '<div class="showcase-controls"><button type="button" class="gold-btn" style="min-height:36px" data-action="toggle-showcase">' + (state.showcasePlaying ? ICONS.pause + '<span>' + esc(txt.pauseBtn) + '</span>' : ICONS.play + '<span>' + esc(txt.playBtn) + '</span>') + '</button><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:' + Math.min(100, (state.showcaseElapsed / dur) * 100).toFixed(1) + '%"></div></div></div>';
+        }
+        var stOpts = ['active', 'draft', 'completed', 'archived'].map(function (s) { return '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + esc(STATUS_LABELS[s][lang]) + '</option>'; }).join('');
+        return '<div class="modal-backdrop" data-action="close-modal-bg"><div class="surface modal-panel animate-in" role="dialog" aria-modal="true" data-stop="1">' +
+          '<div class="modal-header"><div><div class="mono" style="font-size:0.7rem;color:var(--gold)">' + esc(getRefCode('listing', l.id)) + '</div><h2 class="modal-title">' + esc(lang === 'ar' ? l.titleAr : l.titleEn) + '</h2></div><button type="button" class="icon-btn" data-action="close-modal">' + ICONS.close + '</button></div>' +
+          '<div class="modal-tabs"><button type="button" class="pill-btn ' + (state.detailTab === 'gallery' ? 'active' : '') + '" data-action="detail-tab" data-dtab="gallery">' + esc(txt.galleryTab) + ' (' + photos.length + ')</button><button type="button" class="pill-btn ' + (state.detailTab === 'video' ? 'active' : '') + '" data-action="detail-tab" data-dtab="video">' + esc(txt.videoTab) + '</button></div>' +
+          '<div class="modal-body">' + media + '<div class="gold-text mono tabular" style="font-size:1.5rem;font-weight:800">' + esc(formatPrice(l.price, l.currency, lang)) + '</div><p style="margin:0;font-size:0.9rem;line-height:1.7;color:var(--ink-2)">' + esc(lang === 'ar' ? l.descriptionAr : l.descriptionEn) + '</p>' +
+            '<div class="specs-grid"><div class="spec-box"><div class="spec-k">' + esc(txt.sellerLabel) + '</div><div class="spec-v">' + esc(lang === 'ar' ? l.sellerNameAr : l.sellerNameEn) + '</div></div><div class="spec-box"><div class="spec-k">' + esc(txt.roleLabel) + '</div><div class="spec-v">' + esc(ROLE_LABELS[l.role][lang]) + '</div></div><div class="spec-box"><div class="spec-k">' + esc(txt.locationLabel) + '</div><div class="spec-v">' + esc(lang === 'ar' ? l.locationAr : l.locationEn) + '</div></div><div class="spec-box"><div class="spec-k">' + esc(txt.phoneLabel) + '</div><div class="spec-v mono" dir="ltr">' + esc(l.phone) + '</div></div></div></div>' +
+          '<div class="modal-footer"><select id="detail-status-select" class="select" data-id="' + esc(l.id) + '" style="width:auto;min-height:38px">' + stOpts + '</select><div style="display:flex;gap:0.45rem;flex-wrap:wrap"><button type="button" class="ghost-btn" data-action="copy-summary" data-id="' + esc(l.id) + '">' + ICONS.copy + '<span>' + esc(state.copiedSummary ? txt.copiedSummaryBtn : txt.copySummaryBtn) + '</span></button><button type="button" class="ghost-btn" data-action="export-single" data-id="' + esc(l.id) + '">' + ICONS.download + '<span>' + esc(txt.exportSingleBtn) + '</span></button><button type="button" class="gold-btn" data-action="record-for" data-id="' + esc(l.id) + '">' + ICONS.mic + '<span>' + esc(txt.recordCallBtn) + '</span></button></div></div></div></div>';
+      }
+
+      function renderCreateModal() {
+        if (!state.createOpen || !state.draft) return '';
+        var d = state.draft; var txt = t(); var lang = state.lang; var v = draftValidation(d);
+        var roleOpts = Object.keys(ROLE_LABELS).map(function (r) { return '<option value="' + r + '"' + (d.role === r ? ' selected' : '') + '>' + esc(ROLE_LABELS[r][lang]) + '</option>'; }).join('');
+        var catOpts = Object.keys(CATEGORY_LABELS).map(function (c) { return '<option value="' + c + '"' + (d.category === c ? ' selected' : '') + '>' + esc(CATEGORY_LABELS[c][lang]) + '</option>'; }).join('');
+        var curOpts = Object.keys(CURRENCY_LABELS).map(function (c) { return '<option value="' + c + '"' + (d.currency === c ? ' selected' : '') + '>' + esc(CURRENCY_LABELS[c][lang]) + '</option>'; }).join('');
+        var vUi = d.videoTab === 'upload'
+          ? '<div class="drop-zone"><label class="ghost-btn active" style="cursor:pointer">' + ICONS.video + '<span>' + esc(txt.chooseVideoBtn) + '</span><input id="draft-video-input" type="file" accept="video/*" class="sr-only"/></label><div style="font-size:0.74rem;color:var(--muted);margin-top:0.5rem">' + esc(txt.videoRuleHint) + '</div></div>'
+          : '<div style="display:flex;flex-direction:column;gap:0.6rem"><div class="gallery-stage" style="background:#000"><video id="draft-cam-preview" autoplay muted playsinline></video>' + (d.camRecording ? '<div class="media-badges-bottom"><span class="badge-chip ' + (d.camElapsed >= MIN_VIDEO_SECONDS ? 'emerald' : '') + '">' + esc(formatDuration(d.camElapsed, true) + ' — ' + (d.camElapsed >= MIN_VIDEO_SECONDS ? txt.thresholdReached : txt.thresholdRemaining.replace('{sec}', String(Math.max(0, Math.ceil(MIN_VIDEO_SECONDS - d.camElapsed)))))) + '</span></div>' : '') + '</div>' +
+            '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">' + (!d.camStream ? '<button type="button" class="ghost-btn active" data-action="draft-open-cam">' + ICONS.camera + '<span>' + esc(txt.startCameraBtn) + '</span></button>' : '') + (d.camStream && !d.camRecording ? '<button type="button" class="gold-btn" data-action="draft-start-vrec">' + ICONS.video + '<span>' + esc(txt.startVideoRecBtn) + '</span></button><button type="button" class="ghost-btn" data-action="draft-capture-photo">' + ICONS.camera + '<span>' + esc(txt.capturePhotoBtn) + '</span></button>' : '') + (d.camRecording ? '<button type="button" class="danger-solid" data-action="draft-stop-vrec">' + ICONS.stop + '<span>' + esc(txt.stopVideoRecBtn) + '</span></button>' : '') + '</div>' + (d.camError ? '<div class="alert-box error">' + esc(d.camError) + '</div>' : '') + '</div>';
+        if (d.videoReading) vUi += '<div class="alert-box gold">' + esc(txt.readingVideoDuration) + '</div>';
+        else if (d.videoError) vUi += '<div class="alert-box error">' + esc(d.videoError) + '</div>';
+        else if (d.videoBlob && d.videoDuration >= MIN_VIDEO_SECONDS) vUi += '<div class="alert-box ok" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem"><span>' + esc(txt.videoValidLabel.replace('{sec}', String(Math.round(d.videoDuration * 10) / 10))) + '</span><button type="button" class="ghost-btn" style="min-height:32px" data-action="draft-retake-v">' + esc(txt.retakeVideoBtn) + '</button></div>';
+        return '<div class="modal-backdrop" data-action="close-modal-bg"><div class="surface modal-panel animate-in" role="dialog" aria-modal="true" data-stop="1">' +
+          '<div class="modal-header"><div><h2 class="modal-title">' + esc(txt.createModalTitle) + '</h2><p class="modal-subtitle">' + esc(txt.createModalSubtitle) + '</p></div><button type="button" class="icon-btn" data-action="close-modal">' + ICONS.close + '</button></div>' +
+          '<div class="modal-body">' +
+            '<div><div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin-bottom:0.35rem"><span>' + esc(txt.completionLabel) + '</span><span id="draft-progress-pct" class="mono tabular" style="color:var(--gold-active)">' + v.pct + '%</span></div><div class="progress-track"><div id="draft-progress-fill" class="progress-fill" style="width:' + v.pct + '%"></div></div></div>' +
+            '<div class="form-grid-2">' +
+              '<div class="span-2"><label class="field-label">' + esc(txt.fieldTitle) + ' *</label><input class="input" data-draft-field="title" value="' + esc(d.title) + '" placeholder="' + esc(txt.fieldTitlePlaceholder) + '"/></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldRole) + '</label><select class="select" data-draft-field="role">' + roleOpts + '</select></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldCategory) + '</label><select class="select" data-draft-field="category">' + catOpts + '</select></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldPrice) + ' *</label><input type="number" min="0" step="any" class="input mono" data-draft-field="price" value="' + esc(d.price) + '" placeholder="0"/></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldCurrency) + '</label><select class="select" data-draft-field="currency">' + curOpts + '</select></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldQuantity) + '</label><input class="input" data-draft-field="quantity" value="' + esc(d.quantity) + '" placeholder="' + esc(txt.fieldQuantityPlaceholder) + '"/></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldLocation) + '</label><input class="input" data-draft-field="location" value="' + esc(d.location) + '" placeholder="' + esc(txt.fieldLocationPlaceholder) + '"/></div>' +'<div><label class="field-label">' + esc(txt.fieldSeller) + ' *</label><input class="input" data-draft-field="seller" value="' + esc(d.seller) + '" placeholder="' + esc(txt.fieldSellerPlaceholder) + '"/></div>' +
+              '<div><label class="field-label">' + esc(txt.fieldPhone) + '</label><input type="tel" dir="ltr" class="input mono" data-draft-field="phone" value="' + esc(d.phone) + '" placeholder="' + esc(txt.fieldPhonePlaceholder) + '"/></div>' +
+              '<div class="span-2"><label class="field-label">' + esc(txt.fieldDescription) + '</label><textarea class="textarea" data-draft-field="description" placeholder="' + esc(txt.fieldDescriptionPlaceholder) + '">' + esc(d.description) + '</textarea></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem"><strong style="font-size:0.86rem">' + esc(txt.photosSectionTitle) + ' (' + d.photos.length + '/' + MIN_PHOTOS + '+)</strong><span class="badge-chip ' + (v.pOk ? 'emerald' : '') + '">' + esc(v.pOk ? txt.photosReadyLabel : txt.photosShortError) + '</span></div>' +
+            '<div id="create-dropzone" class="drop-zone"><div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.55rem">' + esc(txt.photosDropHint) + '</div><label class="ghost-btn active" style="cursor:pointer">' + ICONS.images + '<span>' + esc(txt.uploadPhotosBtn) + '</span><input id="draft-photos-input" type="file" accept="image/*" multiple class="sr-only"/></label></div>' +
+            (d.photos.length ? '<div class="thumbs-row">' + d.photos.map(function (p, i) { return '<div class="thumb-btn active"><img src="' + esc(p.url) + '" alt=""/><button type="button" class="thumb-remove" data-action="draft-remove-photo" data-idx="' + i + '">×</button></div>'; }).join('') + '</div>' : '') +
+            '<strong style="font-size:0.86rem">' + esc(txt.videoSectionTitle) + '</strong>' +
+            '<div style="display:flex;gap:0.4rem"><button type="button" class="pill-btn ' + (d.videoTab === 'upload' ? 'active' : '') + '" data-action="draft-vtab" data-vtab="upload">' + esc(txt.uploadVideoTab) + '</button><button type="button" class="pill-btn ' + (d.videoTab === 'camera' ? 'active' : '') + '" data-action="draft-vtab" data-vtab="camera">' + esc(txt.recordVideoTab) + '</button></div>' + vUi +
+            '<div class="checklist"><div class="check-row ' + (v.pOk ? 'ok' : '') + '">' + ICONS.check + '<span>' + esc(txt.checklistPhotos) + ' (' + d.photos.length + '/' + MIN_PHOTOS + ')</span></div><div class="check-row ' + (v.vOk ? 'ok' : '') + '">' + ICONS.check + '<span>' + esc(txt.checklistVideo) + ' (' + Math.round(d.videoDuration) + 's)</span></div><div id="draft-check-fields" class="check-row ' + (v.fOk ? 'ok' : '') + '">' + ICONS.check + '<span>' + esc(txt.checklistFields) + '</span></div></div>' +
+          '</div>' +
+          '<div class="modal-footer"><span style="font-size:0.74rem;color:var(--muted)">' + esc(txt.publishBlockedHint) + '</span><div style="display:flex;gap:0.5rem"><button type="button" class="ghost-btn" data-action="draft-save">' + esc(txt.saveDraftBtn) + '</button><button type="button" class="gold-btn" data-action="draft-publish"' + (!v.canPublish || d.submitting ? ' disabled' : '') + '>' + esc(txt.publishBtn) + '</button></div></div></div></div>';
+      }
+
+      function renderRecorderView() {
+        var txt = t(); var lang = state.lang;
+        var st = state.recStatus === 'recording' ? txt.micRecordingStatus : state.recStatus === 'paused' ? txt.micPausedStatus : state.recStatus === 'stopped' ? txt.micStoppedStatus : txt.micIdleStatus;
+        var opts = '<option value="">' + esc(txt.noListingLink) + '</option>' + state.listings.map(function (l) { return '<option value="' + esc(l.id) + '"' + (state.recLinkedId === l.id ? ' selected' : '') + '>' + esc(getRefCode('listing', l.id) + ' — ' + (lang === 'ar' ? l.titleAr : l.titleEn)) + '</option>'; }).join('');
+        var list = state.recordings.length === 0 ? '<p style="font-size:0.84rem;color:var(--muted);text-align:center;padding:1.5rem 0">' + esc(txt.noRecordingsYet) + '</p>' : state.recordings.map(function (r) {
+          var conf = state.confirmDeleteId === r.id;
+          return '<div class="rec-item"><div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap"><div><strong>' + esc(r.title) + '</strong><div style="font-size:0.72rem;color:var(--muted)">' + esc(r.partyName) + ' • ' + formatDuration(r.durationSec) + ' • ' + formatBytes(r.sizeBytes) + '</div></div><span class="mono" style="font-size:0.68rem;color:var(--gold)">' + esc(getRefCode('recording', r.id)) + '</span></div>' +
+            (r.audioUrl ? '<audio controls src="' + esc(r.audioUrl) + '"></audio>' : '') +
+            (conf ? '<div style="display:flex;gap:0.45rem"><button type="button" class="danger-solid" data-action="confirm-del-rec" data-id="' + esc(r.id) + '">' + esc(txt.confirmDelete) + '</button><button type="button" class="ghost-btn" data-action="cancel-delete">' + esc(txt.cancelBtn) + '</button></div>'
+              : '<div style="display:flex;gap:0.45rem"><button type="button" class="ghost-btn" style="min-height:34px" data-action="rec-download" data-id="' + esc(r.id) + '">' + ICONS.download + '<span>' + esc(txt.downloadAudioBtn) + '</span></button><button type="button" class="danger-btn" style="min-height:34px" data-action="ask-del-rec" data-id="' + esc(r.id) + '">' + ICONS.trash + '<span>' + esc(txt.deleteBtn) + '</span></button></div>') + '</div>';
+        }).join('');
+        return '<div class="animate-in"><div class="view-header"><h1 class="view-title">' + esc(txt.recorderTitle) + '</h1><p class="view-subtitle">' + esc(txt.recorderSubtitle) + '</p></div>' +
+          '<div class="recorder-grid"><section class="surface panel-pad">' +
+            '<div class="recorder-status-bar"><span style="font-size:0.84rem;font-weight:600;color:' + (state.recStatus === 'recording' ? 'var(--rose)' : 'var(--ink-2)') + '"><span class="' + (state.recStatus === 'recording' ? 'pulse-dot' : '') + '">●</span> ' + esc(st) + '</span><span class="rec-timer tabular">' + formatDuration(state.recElapsed, true) + '</span></div>' +
+            '<div class="waveform-box"><canvas id="rec-waveform"></canvas></div>' +
+            (state.recError ? '<div class="alert-box error">' + esc(state.recError) + '</div>' : '') +
+            '<div class="rec-controls">' +
+              (state.recStatus === 'idle' ? '<button type="button" class="gold-btn" data-action="rec-start">' + ICONS.mic + '<span>' + esc(txt.startRecBtn) + '</span></button>' : '') +
+              (state.recStatus === 'recording' ? '<button type="button" class="ghost-btn active" data-action="rec-pause">' + ICONS.pause + '<span>' + esc(txt.pauseRecBtn) + '</span></button>' : '') +
+              (state.recStatus === 'paused' ? '<button type="button" class="gold-btn" data-action="rec-resume">' + ICONS.play + '<span>' + esc(txt.resumeRecBtn) + '</span></button>' : '') +
+              (state.recStatus === 'recording' || state.recStatus === 'paused' ? '<button type="button" class="danger-solid" style="min-height:42px;padding-inline:1rem" data-action="rec-stop">' + ICONS.stop + '<span>' + esc(txt.stopRecBtn) + '</span></button>' : '') +
+              (state.recStatus === 'stopped' ? '<button type="button" class="danger-btn" data-action="rec-discard">' + ICONS.trash + '<span>' + esc(txt.discardRecBtn) + '</span></button>' : '') +
+            '</div>' +
+            (state.recStatus === 'stopped' && state.recUrl ? '<audio controls src="' + esc(state.recUrl) + '" style="width:100%"></audio>' : '') +
+            '<div class="form-grid-2"><div><label class="field-label">' + esc(txt.saveRecordingTitleLabel) + '</label><input id="rec-title" class="input" value="' + esc(state.recTitle) + '" placeholder="' + esc(txt.saveRecordingTitlePlaceholder) + '"/></div><div><label class="field-label">' + esc(txt.partyNameLabel) + '</label><input id="rec-party" class="input" value="' + esc(state.recParty) + '" placeholder="' + esc(txt.partyNamePlaceholder) + '"/></div><div class="span-2"><label class="field-label">' + esc(txt.linkListingLabel) + '</label><select id="rec-link" class="select">' + opts + '</select></div><div class="span-2"><label class="field-label">' + esc(txt.notesLabel) + '</label><textarea id="rec-notes" class="textarea" placeholder="' + esc(txt.notesPlaceholder) + '">' + esc(state.recNotes) + '</textarea></div></div>' +
+            '<div><button type="button" class="gold-btn" data-action="rec-save"' + (!state.recBlob ? ' disabled' : '') + '>' + ICONS.archive + '<span>' + esc(txt.saveToArchiveBtn) + '</span></button></div></section>' +
+            '<section class="surface panel-pad"><h2 style="margin:0;font-size:1rem">' + esc(txt.recentRecordingsTitle) + ' (' + state.recordings.length + ')</h2>' + list + '</section></div></div>';
+      }
+
+      function getArchiveEntries() {
+        var q = state.archiveSearch.trim().toLowerCase(); var f = state.archiveFilter; var out = [];
+        state.listings.forEach(function (l) {
+          if (l.status === 'active' || f === 'recordings') return;
+          if (f === 'archived_listings' && l.status !== 'archived') return;
+          if (f === 'completed' && l.status !== 'completed') return;
+          if (f === 'drafts' && l.status !== 'draft') return;
+          if (q && [l.titleAr, l.titleEn, l.sellerNameAr, l.sellerNameEn, getRefCode('listing', l.id)].join(' ').toLowerCase().indexOf(q) === -1) return;
+          out.push({ kind: 'listing', date: l.updatedAt || l.createdAt, data: l });
+        });
+        if (f === 'all' || f === 'recordings') {
+          state.recordings.forEach(function (r) {
+            if (q && [r.title, r.partyName, r.notes, getRefCode('recording', r.id)].join(' ').toLowerCase().indexOf(q) === -1) return;
+            out.push({ kind: 'recording', date: r.createdAt, data: r });
+          });
+        }
+        return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      }
+      function renderArchiveView() {
+        var txt = t(); var lang = state.lang; var entries = getArchiveEntries();
+        var pills = [['all', txt.filterAll], ['archived_listings', txt.filterArchivedListings], ['recordings', txt.filterRecordings], ['completed', txt.filterCompleted], ['drafts', txt.filterDrafts]].map(function (p) { return '<button type="button" class="pill-btn ' + (state.archiveFilter === p[0] ? 'active' : '') + '" data-action="arch-filter" data-af="' + p[0] + '">' + esc(p[1]) + '</button>'; }).join('');
+        var rows = entries.length === 0 ? '<div class="surface empty-state"><h3>' + esc(txt.archiveEmptyTitle) + '</h3><p>' + esc(txt.archiveEmptyHint) + '</p></div>' : '<div class="archive-list">' + entries.map(function (e) {
+          if (e.kind === 'listing') {
+            var l = e.data; var conf = state.confirmDeleteId === l.id;
+            return '<article class="surface archive-row"><div><div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.25rem"><span class="badge-chip">' + esc(txt.listingKindLabel) + '</span><span class="badge-chip emerald">' + esc(STATUS_LABELS[l.status][lang]) + '</span><span class="mono" style="font-size:0.68rem;color:var(--gold)">' + esc(getRefCode('listing', l.id)) + '</span></div><strong>' + esc(lang === 'ar' ? l.titleAr : l.titleEn) + '</strong><div style="font-size:0.75rem;color:var(--muted)">' + esc(formatPrice(l.price, l.currency, lang)) + ' • ' + esc(formatDate(l.updatedAt, lang)) + '</div></div>' +
+              (conf ? '<div style="display:flex;gap:0.45rem"><button type="button" class="danger-solid" data-action="confirm-delete-listing" data-id="' + esc(l.id) + '">' + esc(txt.confirmDelete) + '</button><button type="button" class="ghost-btn" data-action="cancel-delete">' + esc(txt.cancelBtn) + '</button></div>'
+                : '<div class="archive-row-actions"><button type="button" class="ghost-btn" data-action="inspect" data-id="' + esc(l.id) + '">' + esc(txt.inspectBtn) + '</button><button type="button" class="ghost-btn" data-action="arch-restore" data-id="' + esc(l.id) + '">' + ICONS.restore + '<span>' + esc(txt.restoreBtn) + '</span></button>' + (l.status !== 'completed' ? '<button type="button" class="ghost-btn" data-action="arch-complete" data-id="' + esc(l.id) + '">' + ICONS.check + '<span>' + esc(txt.markCompletedBtn) + '</span></button>' : '') + '<button type="button" class="ghost-btn" data-action="export-single" data-id="' + esc(l.id) + '">' + ICONS.download + '<span>' + esc(txt.exportSingleBtn) + '</span></button><button type="button" class="danger-btn" data-action="ask-delete-listing" data-id="' + esc(l.id) + '">' + ICONS.trash + '<span>' + esc(txt.deleteBtn) + '</span></button></div>') + '</article>';
+          }
+          var r = e.data; var confR = state.confirmDeleteId === r.id;
+          return '<article class="surface archive-row"><div><div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.25rem"><span class="badge-chip">' + esc(txt.recordingKindLabel) + '</span><span class="mono" style="font-size:0.68rem;color:var(--gold)">' + esc(getRefCode('recording', r.id)) + '</span></div><strong>' + esc(r.title) + '</strong><div style="font-size:0.75rem;color:var(--muted)">' + esc(r.partyName) + ' • ' + formatDuration(r.durationSec) + '</div></div>' + (r.audioUrl ? '<audio controls src="' + esc(r.audioUrl) + '" style="width:100%;height:38px"></audio>' : '') +
+            (confR ? '<div style="display:flex;gap:0.45rem"><button type="button" class="danger-solid" data-action="confirm-del-rec" data-id="' + esc(r.id) + '">' + esc(txt.confirmDelete) + '</button><button type="button" class="ghost-btn" data-action="cancel-delete">' + esc(txt.cancelBtn) + '</button></div>'
+              : '<div class="archive-row-actions"><button type="button" class="ghost-btn" data-action="rec-download" data-id="' + esc(r.id) + '">' + ICONS.download + '<span>' + esc(txt.downloadAudioBtn) + '</span></button><button type="button" class="danger-btn" data-action="ask-del-rec" data-id="' + esc(r.id) + '">' + ICONS.trash + '<span>' + esc(txt.deleteBtn) + '</span></button></div>') + '</article>';
+        }).join('') + '</div>';
+        return '<div class="animate-in"><div class="view-header"><h1 class="view-title">' + esc(txt.archiveTitle) + '</h1><p class="view-subtitle">' + esc(txt.archiveSubtitle) + '</p></div>' +
+          '<section class="surface archive-toolbar"><div class="archive-top-row"><div class="search-input-wrap" style="flex:1"><span class="search-input-icon">' + ICONS.search + '</span><input id="archive-search-input" type="search" class="input search-input" value="' + esc(state.archiveSearch) + '" placeholder="' + esc(txt.archiveSearchPlaceholder) + '"/></div><div style="display:flex;gap:0.5rem"><button type="button" class="ghost-btn active" data-action="export-csv">' + ICONS.download + '<span>' + esc(txt.exportCsvBtn) + '</span></button><button type="button" class="ghost-btn" data-action="export-json">' + ICONS.download + '<span>' + esc(txt.exportJsonBtn) + '</span></button></div></div><div class="role-pills">' + pills + '</div></section>' + rows + '</div>';
+      }
+
+      function renderSettingsModal() {
+        if (!state.settingsOpen) return '';
+        var txt = t(); var lang = state.lang; var p = state.userPrefs;
+        var roleOpts = Object.keys(ROLE_LABELS).map(function (r) { return '<option value="' + r + '"' + (p.role === r ? ' selected' : '') + '>' + esc(ROLE_LABELS[r][lang]) + '</option>'; }).join('');
+        var body = state.settingsTab === 'settings'
+          ? '<form id="settings-form" style="display:flex;flex-direction:column;gap:1rem">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,55,0.16);padding-bottom:0.85rem"><strong>' + esc(txt.settingsLangLabel) + '</strong><div style="display:inline-flex;gap:0.25rem;padding:0.2rem;border-radius:0.75rem;background:var(--bg);border:1px solid rgba(212,175,55,0.25)"><button type="button" class="pill-btn ' + (lang === 'ar' ? 'active' : '') + '" data-action="settings-lang" data-lang="ar">عربي</button><button type="button" class="pill-btn ' + (lang === 'en' ? 'active' : '') + '" data-action="settings-lang" data-lang="en">EN</button></div></div>' +
+              '<div class="form-grid-2"><div class="span-2"><label class="field-label">' + esc(txt.settingsNameLabel) + '</label><input id="set-name" class="input" value="' + esc(p.displayName) + '" placeholder="' + esc(txt.settingsNamePlaceholder) + '"/></div><div><label class="field-label">' + esc(txt.settingsRoleLabel) + '</label><select id="set-role" class="select">' + roleOpts + '</select></div><div><label class="field-label">' + esc(txt.settingsCityLabel) + '</label><input id="set-city" class="input" value="' + esc(p.city) + '" placeholder="' + esc(txt.settingsCityPlaceholder) + '"/></div><div class="span-2"><label class="field-label">' + esc(txt.settingsPhoneLabel) + '</label><input id="set-phone" type="tel" dir="ltr" class="input mono" value="' + esc(p.phone) + '" placeholder="' + esc(txt.settingsPhonePlaceholder) + '"/></div></div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem"><span style="font-size:0.74rem;color:var(--muted)">' + esc(txt.settingsSavedHint) + '</span><button type="submit" class="gold-btn">' + esc(txt.settingsSaveBtn) + '</button></div>' +
+              '<div style="border-top:1px solid rgba(212,175,55,0.16);padding-top:0.9rem;display:flex;flex-direction:column;gap:0.55rem"><strong>' + esc(txt.settingsClearCallsTitle) + ' (' + state.recordings.length + ')</strong><span style="font-size:0.75rem;color:var(--muted)">' + esc(txt.settingsClearCallsDesc) + '</span>' +
+                (state.confirmClearCalls ? '<div class="confirm-strip"><div style="font-size:0.76rem;color:var(--rose)">' + esc(txt.settingsClearCallsConfirm) + '</div><div style="display:flex;gap:0.45rem"><button type="button" class="danger-solid" data-action="confirm-clear-calls">' + esc(txt.settingsConfirmClearBtn) + '</button><button type="button" class="ghost-btn" data-action="cancel-clear-calls">' + esc(txt.cancelBtn) + '</button></div></div>' : '<div><button type="button" class="danger-btn" data-action="ask-clear-calls"' + (state.recordings.length === 0 ? ' disabled' : '') + '>' + ICONS.trash + '<span>' + esc(txt.settingsClearCallsBtn) + '</span></button></div>') + '</div></form>'
+          : '<div style="display:flex;align-items:center;gap:0.5rem;color:var(--gold-bright)">' + ICONS.shield + '<span style="font-size:0.84rem;color:var(--muted)">' + esc(txt.footerBrand) + '</span></div><ul class="privacy-list">' + txt.privacyPoints.map(function (pt) { return '<li><span class="privacy-dot"></span><span>' + esc(pt) + '</span></li>'; }).join('') + '</ul>';
+        return '<div class="modal-backdrop" data-action="close-modal-bg"><div class="surface modal-panel narrow animate-in" role="dialog" aria-modal="true" data-stop="1"><div class="modal-header"><h2 class="modal-title">' + esc(state.settingsTab === 'privacy' ? txt.privacyTitle : txt.settingsTitle) + '</h2><button type="button" class="icon-btn" data-action="close-modal">' + ICONS.close + '</button></div><div class="modal-tabs"><button type="button" class="pill-btn ' + (state.settingsTab === 'settings' ? 'active' : '') + '" data-action="settings-tab" data-stab="settings">' + esc(txt.settingsTab) + '</button><button type="button" class="pill-btn ' + (state.settingsTab === 'privacy' ? 'active' : '') + '" data-action="settings-tab" data-stab="privacy">' + esc(txt.privacyTab) + '</button></div><div class="modal-body">' + body + '</div></div></div>';
+      }
+
+      function renderModals() {
+        document.getElementById('modal-root').innerHTML = renderDetailModal() + renderCreateModal() + renderSettingsModal();
+        var cam = document.getElementById('draft-cam-preview');
+        if (cam && state.draft && state.draft.camStream && cam.srcObject !== state.draft.camStream) cam.srcObject = state.draft.camStream;
+        renderFloatingSearch();
+      }
+      function renderAll() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = t().pageTitle;
+        lsSet(LS_LANG, state.lang);
+        renderHeader(); renderAdBanner();
+        var m = document.getElementById('main-content');
+        if (state.activeTab === 'marketplace') m.innerHTML = renderMarketplace();
+        else if (state.activeTab === 'recorder') { m.innerHTML = renderRecorderView(); drawWave(); }
+        else m.innerHTML = renderArchiveView();
+        renderFooter(); renderMobileNav(); renderModals();
+      }
+      function closeModals() {
+        stopShowcase(); state.selectedListingId = null; state.detailConfirmPhotoIdx = null;
+        if (state.createOpen) { cleanupDraft(); state.draft = null; state.createOpen = false; }
+        state.settingsOpen = false; state.confirmClearCalls = false; renderModals();
+      }
+
+      async function handleAddPhotos(files) {
+        if (!state.draft || !files) return;
+        for (var i = 0; i < files.length; i++) {
+          if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) state.draft.photos.push({ blob: files[i], url: URL.createObjectURL(files[i]) });
+        }
+        renderModals();
+      }
+      async function handleDraftVideo(file) {
+        if (!state.draft || !file) return;
+        state.draft.videoReading = true; state.draft.videoError = ''; renderModals();
+        try {
+          var dur = await readVideoDuration(file);
+          if (dur < MIN_VIDEO_SECONDS) {
+            revokeUrl(state.draft.videoUrl); state.draft.videoBlob = null; state.draft.videoUrl = ''; state.draft.videoDuration = dur;
+            state.draft.videoError = t().videoTooShortError.replace('{sec}', String(Math.round(dur * 10) / 10));
+          } else {
+            revokeUrl(state.draft.videoUrl); state.draft.videoBlob = file; state.draft.videoUrl = URL.createObjectURL(file); state.draft.videoDuration = dur; state.draft.videoError = '';
+          }
+        } catch (e) { state.draft.videoError = t().videoReadError; }
+        finally { state.draft.videoReading = false; renderModals(); }
+      }
+      async function submitDraft(status) {
+        var d = state.draft; if (!d || d.submitting) return;
+        if (status === 'active' && !draftValidation(d).canPublish) { showToast(t().publishBlockedHint); return; }
+        d.submitting = true; renderModals();
+        var now = new Date().toISOString();
+        var tv = d.title.trim() || (state.lang === 'ar' ? 'مسودة إعلان' : 'Draft');
+        var sv = d.seller.trim() || (state.lang === 'ar' ? 'ناشر غير مسمى' : 'Seller');
+        var lv = d.location.trim() || '-'; var qv = d.quantity.trim() || '-';
+        var meta = { id: 'usr-' + Date.now(), titleAr: tv, titleEn: tv, descriptionAr: d.description.trim() || tv, descriptionEn: d.description.trim() || tv, role: d.role, category: d.category, status: status, price: Number(d.price) || 0, currency: d.currency, quantityAr: qv, quantityEn: qv, locationAr: lv, locationEn: lv, sellerNameAr: sv, sellerNameEn: sv, phone: d.phone.trim(), createdAt: now, updatedAt: now, isSample: false };
+        var pMeta = d.photos.map(function (p, i) { return { blob: p.blob, labelAr: 'صورة ' + (i + 1), labelEn: 'Photo ' + (i + 1) }; });var vb = d.videoBlob || new Blob([], { type: 'video/webm' });
+        try { await saveListingDB(meta, pMeta, { blob: vb, durationSec: d.videoDuration || 0 }); } catch (e) {}
+        var hydrated = Object.assign({}, meta, {
+          photos: d.photos.map(function (p, i) { return { url: URL.createObjectURL(p.blob), labelAr: 'صورة ' + (i + 1), labelEn: 'Photo ' + (i + 1), isBlob: true }; }),
+          video: { durationSec: d.videoDuration || 0, sourceType: 'blob', url: vb.size > 0 ? URL.createObjectURL(vb) : '', posterUrl: '', verified: (d.videoDuration || 0) >= MIN_VIDEO_SECONDS }
+        });
+        state.listings.unshift(hydrated);
+        cleanupDraft(); state.draft = null; state.createOpen = false;
+        state.activeTab = status === 'active' ? 'marketplace' : 'archive';
+        showToast(status === 'active' ? t().toastListingPublished : t().toastListingDraft);
+        renderAll();
+      }
+
+      // Direct unified event delegation
+      document.addEventListener('click', async function (ev) {
+        if (ev.target.closest('[data-stop]') && !ev.target.closest('[data-action]')) return;
+        var el = ev.target.closest('[data-action]'); if (!el) return;
+        var act = el.getAttribute('data-action'); var id = el.getAttribute('data-id');
+        if (act === 'close-modal-bg' && ev.target !== el) return;
+
+        if (act === 'go-home') { state.activeTab = 'marketplace'; window.scrollTo({ top: 0, behavior: 'smooth' }); renderAll(); }
+        else if (act === 'tab') { state.activeTab = el.getAttribute('data-tab'); state.confirmDeleteId = null; window.scrollTo({ top: 0, behavior: 'smooth' }); renderAll(); }
+        else if (act === 'toggle-lang') { state.lang = state.lang === 'ar' ? 'en' : 'ar'; renderAll(); }
+        else if (act === 'open-settings') { state.settingsTab = el.getAttribute('data-stab') || 'settings'; state.settingsOpen = true; state.confirmClearCalls = false; renderModals(); }
+        else if (act === 'settings-tab') { state.settingsTab = el.getAttribute('data-stab'); renderModals(); }
+        else if (act === 'settings-lang') { state.lang = el.getAttribute('data-lang'); renderAll(); }
+        else if (act === 'ask-clear-calls') { state.confirmClearCalls = true; renderModals(); }
+        else if (act === 'cancel-clear-calls') { state.confirmClearCalls = false; renderModals(); }
+        else if (act === 'confirm-clear-calls') { state.recordings.forEach(function (r) { revokeUrl(r.audioUrl); }); await clearRecsDB(); state.recordings = []; state.confirmClearCalls = false; showToast(t().toastRecordingsCleared); renderAll(); }
+        else if (act === 'open-create') { cleanupDraft(); state.draft = makeDraft(); state.createOpen = true; renderModals(); }
+        else if (act === 'close-modal' || act === 'close-modal-bg') { closeModals(); }
+        else if (act === 'role-filter') { state.roleFilter = el.getAttribute('data-role'); renderAll(); }
+        else if (act === 'reset-filters') { state.searchQuery = ''; state.roleFilter = 'all'; state.categoryFilter = 'all'; renderAll(); }
+        else if (act === 'toggle-datasaver') { state.dataSaver = !state.dataSaver; lsSet(LS_SAVER, state.dataSaver ? '1' : '0'); renderAll(); }
+        else if (act === 'inspect') { state.selectedListingId = id; state.detailTab = el.getAttribute('data-dtab') || 'gallery'; state.detailPhotoIdx = 0; state.detailVideoUnlocked = false; state.copiedSummary = false; stopShowcase(); state.showcaseElapsed = 0; renderModals(); }
+        else if (act === 'detail-tab') { stopShowcase(); state.detailTab = el.getAttribute('data-dtab'); renderModals(); }
+        else if (act === 'detail-photo') { state.detailPhotoIdx = Number(el.getAttribute('data-idx')) || 0; renderModals(); }
+        else if (act === 'unlock-video') { state.detailVideoUnlocked = true; renderModals(); }
+        else if (act === 'toggle-showcase') {
+          var item = state.listings.find(function (x) { return x.id === state.selectedListingId; }); if (!item) return;
+          if (state.showcasePlaying) { stopShowcase(); renderModals(); }
+          else {
+            state.showcasePlaying = true; var dur = Math.max(10, (item.video && item.video.durationSec) || 12);
+            state.showcaseTimer = window.setInterval(function () { state.showcaseElapsed += 0.25; if (state.showcaseElapsed >= dur) { state.showcaseElapsed = 0; stopShowcase(); } renderModals(); }, 250);
+            renderModals();
+          }
+        }
+        else if (act === 'copy-summary') {
+          var cl = state.listings.find(function (x) { return x.id === id; });
+          if (cl && navigator.clipboard) { try { await navigator.clipboard.writeText((state.lang === 'ar' ? cl.titleAr : cl.titleEn) + ' | ' + formatPrice(cl.price, cl.currency, state.lang) + ' | ' + cl.phone); } catch (e) {} }
+          state.copiedSummary = true; renderModals();
+        }
+        else if (act === 'export-single') { var ex = state.listings.find(function (x) { return x.id === id; }); if (ex) { exportJson([ex], []); showToast(t().toastExportReady); } }
+        else if (act === 'record-for') { closeModals(); state.recLinkedId = id || ''; state.activeTab = 'recorder'; window.scrollTo({ top: 0, behavior: 'smooth' }); showToast(t().toastVideoLinked); renderAll(); }
+        else if (act === 'archive-listing' || act === 'arch-restore' || act === 'arch-complete') {
+          var st = act === 'arch-restore' ? 'active' : act === 'arch-complete' ? 'completed' : 'archived';
+          var al = state.listings.find(function (x) { return x.id === id; });
+          if (al) { al.status = st; al.updatedAt = new Date().toISOString(); await updateListingStatusDB(al.id, st, al.isSample); showToast(st === 'active' ? t().toastListingRestored : st === 'completed' ? t().toastListingCompleted : t().toastListingArchived); renderAll(); }
+        }
+        else if (act === 'ask-delete-listing' || act === 'ask-del-rec') { state.confirmDeleteId = id; renderAll(); }
+        else if (act === 'cancel-delete') { state.confirmDeleteId = null; renderAll(); }
+        else if (act === 'confirm-delete-listing') {
+          var dl = state.listings.find(function (x) { return x.id === id; });
+          if (dl) {
+            (dl.photos || []).forEach(function (p) { if (p.isBlob) revokeUrl(p.url); });
+            if (dl.video && dl.video.sourceType === 'blob') revokeUrl(dl.video.url);
+            markDeletedLocal(dl.id);
+            if (!dl.isSample) await deleteListingDB(dl.id);
+            state.listings = state.listings.filter(function (x) { return x.id !== id; });
+            state.confirmDeleteId = null; showToast(t().toastItemDeleted); renderAll();
+          }
+        }
+        else if (act === 'confirm-del-rec') {
+          var dr = state.recordings.find(function (x) { return x.id === id; }); if (dr) revokeUrl(dr.audioUrl);
+          await deleteRecDB(id); state.recordings = state.recordings.filter(function (x) { return x.id !== id; });
+          state.confirmDeleteId = null; showToast(t().toastItemDeleted); renderAll();
+        }
+        else if (act === 'rec-download') {
+          var rr = state.recordings.find(function (x) { return x.id === id; });
+          if (rr && rr.audioUrl) { var resp = await fetch(rr.audioUrl); downloadBlob(await resp.blob(), rr.id + '.webm'); }
+        }
+        else if (act === 'arch-filter') { state.archiveFilter = el.getAttribute('data-af'); renderAll(); }
+        else if (act === 'export-json') { exportJson(state.listings.filter(function (l) { return l.status !== 'active'; }), state.recordings); showToast(t().toastExportReady); }
+        else if (act === 'export-csv') { exportCsv(getArchiveEntries(), state.lang); showToast(t().toastExportReady); }
+        else if (act === 'draft-remove-photo' && state.draft) { var ri = Number(el.getAttribute('data-idx')); if (state.draft.photos[ri]) { revokeUrl(state.draft.photos[ri].url); state.draft.photos.splice(ri, 1); renderModals(); } }
+        else if (act === 'draft-vtab' && state.draft) { stopCam(); state.draft.videoTab = el.getAttribute('data-vtab'); renderModals(); }
+        else if (act === 'draft-open-cam' && state.draft) {
+          try { state.draft.camError = ''; state.draft.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: true }); renderModals(); }
+          catch (e) { state.draft.camError = t().cameraPermissionError; renderModals(); }
+        }
+        else if (act === 'draft-capture-photo' && state.draft && state.draft.camStream) {
+          var pv = document.getElementById('draft-cam-preview');
+          if (pv && pv.videoWidth) {
+            var cv = document.createElement('canvas'); cv.width = pv.videoWidth; cv.height = pv.videoHeight; cv.getContext('2d').drawImage(pv, 0, 0);
+            cv.toBlob(function (b) { if (b && state.draft) { state.draft.photos.push({ blob: b, url: URL.createObjectURL(b) }); renderModals(); } }, 'image/jpeg', 0.88);
+          }
+        }
+        else if (act === 'draft-start-vrec' && state.draft && state.draft.camStream) {
+          var drf = state.draft; drf.camChunks = []; drf.camElapsed = 0; drf.videoError = '';
+          var cmr = new MediaRecorder(drf.camStream); drf.camRec = cmr; drf.camRecording = true;
+          cmr.ondataavailable = function (e) { if (e.data && e.data.size > 0) drf.camChunks.push(e.data); };
+          cmr.onstop = function () {
+            var sec = drf.camElapsed; var bl = new Blob(drf.camChunks, { type: cmr.mimeType || 'video/webm' });
+            drf.camRecording = false; if (drf.camTimer) { window.clearInterval(drf.camTimer); drf.camTimer = null; }
+            if (sec < MIN_VIDEO_SECONDS) { revokeUrl(drf.videoUrl); drf.videoBlob = null; drf.videoUrl = ''; drf.videoDuration = sec; drf.videoError = t().videoTooShortError.replace('{sec}', String(Math.round(sec * 10) / 10)); }
+            else { revokeUrl(drf.videoUrl); drf.videoBlob = bl; drf.videoUrl = URL.createObjectURL(bl); drf.videoDuration = sec; drf.videoError = ''; }
+            renderModals();
+          };
+          cmr.start(250); var startT = Date.now();
+          drf.camTimer = window.setInterval(function () { drf.camElapsed = (Date.now() - startT) / 1000; renderModals(); }, 250);
+          renderModals();
+        }
+        else if (act === 'draft-stop-vrec' && state.draft && state.draft.camRec) { try { state.draft.camRec.stop(); } catch (e) {} }
+        else if (act === 'draft-retake-v' && state.draft) { revokeUrl(state.draft.videoUrl); state.draft.videoBlob = null; state.draft.videoUrl = ''; state.draft.videoDuration = 0; renderModals(); }
+        else if (act === 'draft-save') { await submitDraft('draft'); }
+        else if (act === 'draft-publish') { await submitDraft('active'); }
+        else if (act === 'rec-start') {
+          if (!navigator.mediaDevices || !window.MediaRecorder) { state.recError = t().micUnsupported; renderAll(); return; }
+          try {
+            state.recError = ''; state.recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            state.recCtx = new (window.AudioContext || window.webkitAudioContext)();
+            var src = state.recCtx.createMediaStreamSource(state.recStream); state.recAnalyser = state.recCtx.createAnalyser(); state.recAnalyser.fftSize = 256; src.connect(state.recAnalyser);
+            state.recChunks = []; state.recElapsed = 0; var mr = new MediaRecorder(state.recStream); state.recMR = mr; state.recMime = mr.mimeType || 'audio/webm';
+            mr.ondataavailable = function (e) { if (e.data && e.data.size > 0) state.recChunks.push(e.data); };
+            mr.onstop = function () { stopRecHardware(); state.recBlob = new Blob(state.recChunks, { type: state.recMime }); revokeUrl(state.recUrl); state.recUrl = URL.createObjectURL(state.recBlob); state.recStatus = 'stopped'; renderAll(); };
+            mr.start(250); state.recStatus = 'recording';
+            state.recTimer = window.setInterval(function () { if (state.recStatus === 'recording') { state.recElapsed += 0.1; var te = document.querySelector('.rec-timer'); if (te) te.textContent = formatDuration(state.recElapsed, true); } }, 100);
+            renderAll();
+          } catch (e) { state.recError = t().micErrorTitle + ': ' + t().micErrorDesc; renderAll(); }
+        }
+        else if (act === 'rec-pause' && state.recMR) { state.recMR.pause(); state.recStatus = 'paused'; renderAll(); }
+        else if (act === 'rec-resume' && state.recMR) { state.recMR.resume(); state.recStatus = 'recording'; renderAll(); }
+        else if (act === 'rec-stop' && state.recMR) { try { state.recMR.stop(); } catch (e) {} }
+        else if (act === 'rec-discard') { revokeUrl(state.recUrl); state.recBlob = null; state.recUrl = ''; state.recElapsed = 0; state.recStatus = 'idle'; renderAll(); }
+        else if (act === 'rec-save' && state.recBlob) {
+          var meta = { id: 'rec-' + Date.now(), title: state.recTitle.trim() || (state.lang === 'ar' ? 'تسجيل اتفاق صوتي' : 'Voice Call'), partyName: state.recParty.trim() || (state.lang === 'ar' ? 'طرف تجاري' : 'Party'), linkedListingId: state.recLinkedId || '', notes: state.recNotes.trim(), durationSec: state.recElapsed, mimeType: state.recMime, createdAt: new Date().toISOString() };
+          try { await saveRecDB(meta, state.recBlob); } catch (e) {}
+          state.recordings.unshift(Object.assign({}, meta, { sizeBytes: state.recBlob.size, audioUrl: URL.createObjectURL(state.recBlob) }));
+          revokeUrl(state.recUrl); state.recBlob = null; state.recUrl = ''; state.recElapsed = 0; state.recStatus = 'idle'; state.recTitle = ''; state.recParty = ''; state.recNotes = '';
+          showToast(t().savedSuccessToast); renderAll();
+        }
+      });
+
+      document.addEventListener('input', function (ev) {
+        var el = ev.target;
+        if (el.id === 'search-input') state.searchQuery = el.value;
+        else if (el.id === 'archive-search-input') {
+          state.archiveSearch = el.value; var pos = el.selectionStart; renderAll();
+          var nx = document.getElementById('archive-search-input'); if (nx) { nx.focus(); try { nx.setSelectionRange(pos, pos); } catch (e) {} }
+        }
+        else if (el.id === 'rec-title') state.recTitle = el.value;
+        else if (el.id === 'rec-party') state.recParty = el.value;
+        else if (el.id === 'rec-notes') state.recNotes = el.value;
+        else if (el.hasAttribute('data-draft-field') && state.draft) {
+          state.draft[el.getAttribute('data-draft-field')] = el.value;
+          updateDraftUIStatus();
+        }
+      });
+      document.addEventListener('change', async function (ev) {
+        var el = ev.target;
+        if (el.id === 'category-select') { state.categoryFilter = el.value; renderAll(); }
+        else if (el.id === 'rec-link') state.recLinkedId = el.value;
+        else if (el.id === 'detail-status-select') {
+          var lid = el.getAttribute('data-id'); var obj = state.listings.find(function (x) { return x.id === lid; });
+          if (obj) { obj.status = el.value; obj.updatedAt = new Date().toISOString(); await updateListingStatusDB(obj.id, obj.status, obj.isSample); showToast(t().toastListingCompleted); renderAll(); }
+        }
+        else if (el.id === 'draft-photos-input') { await handleAddPhotos(el.files); el.value = ''; }
+        else if (el.id === 'draft-video-input' && el.files && el.files[0]) { await handleDraftVideo(el.files[0]); el.value = ''; }
+      });
+      document.addEventListener('submit', function (ev) {
+        if (ev.target.id === 'search-form') {
+          ev.preventDefault(); var inp = document.getElementById('search-input'); if (inp) state.searchQuery = inp.value; renderAll();
+          var g = document.getElementById('listings-grid-section'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (ev.target.id === 'settings-form') {
+          ev.preventDefault();
+          state.userPrefs = { displayName: document.getElementById('set-name').value.trim(), role: document.getElementById('set-role').value, city: document.getElementById('set-city').value.trim(), phone: document.getElementById('set-phone').value.trim() };
+          lsSet(LS_PREFS, JSON.stringify(state.userPrefs)); showToast(t().toastSettingsSaved);
+        }
+      });
+      document.addEventListener('dragover', function (ev) { var dz = ev.target.closest('#create-dropzone'); if (dz) { ev.preventDefault(); dz.classList.add('drag'); } });
+      document.addEventListener('dragleave', function (ev) { var dz = ev.target.closest('#create-dropzone'); if (dz) dz.classList.remove('drag'); });
+      document.addEventListener('drop', function (ev) { var dz = ev.target.closest('#create-dropzone'); if (dz) { ev.preventDefault(); dz.classList.remove('drag'); handleAddPhotos(ev.dataTransfer.files); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && (state.selectedListingId || state.createOpen || state.settingsOpen)) closeModals(); });
+      document.getElementById('floating-search-btn').addEventListener('click', function () {
+        var s = document.getElementById('search-section'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(function () { var i = document.getElementById('search-input'); if (i) i.focus({ preventScroll: true }); }, 320);
+      });
+      window.addEventListener('scroll', function () {
+        var sh = state.activeTab === 'marketplace' && window.scrollY > 360;
+        if (sh !== state.showFloatingSearch) { state.showFloatingSearch = sh; renderFloatingSearch(); }
+      }, { passive: true });
+      window.addEventListener('beforeunload', function () { stopShowcase(); stopRecHardware(); cleanupDraft(); });
+
+      // Boot & hydrate persisted data
+      applyMergedSamples([]);
+      renderAll();
+      (async function hydrate() {
+        var data = await Promise.all([loadListingsDB(), loadRecsDB()]);
+        applyMergedSamples(data[0]);
+        state.recordings = data[1];
+        renderAll();
+      })();
+    })();
+  </script>
+</body>
+</html>
